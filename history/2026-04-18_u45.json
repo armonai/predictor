@@ -1,0 +1,177 @@
+{
+  "date": "2026-04-18",
+  "market": "u45",
+  "generated_at": "2026-04-17T17:30:52",
+  "total_odds": 1.627,
+  "avg_confidence": 89.3,
+  "legs": [
+    {
+      "fixture": "Newcastle United vs AFC Bournemouth",
+      "league": "Premier League",
+      "kickoff": "2026-04-18 10:00",
+      "event_id": "740918",
+      "espn_slug": "eng.1",
+      "market": "Under 4.5 Goals",
+      "dc_key": null,
+      "odds": 1.19,
+      "consensus": 90.1,
+      "weakest": 88.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 92.2,
+          "reasoning": "Newcastle United concede 1.2/g, AFC Bournemouth concede 1.6/g (combined 1.40). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 89.1,
+          "reasoning": "Poisson xG 9.88+4.74=14.62. Simulation says 89% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.3 gpg, form gap 4 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 88.0,
+          "reasoning": "Market price 1.19 -> implied 84%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 94.0,
+          "reasoning": "Rating gap 140, total scoring 3.3 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 90.2,
+          "reasoning": "5 specialists avg 91%, weakest 88%. Consensus 90%."
+        }
+      ],
+      "result": "won",
+      "score": "1-2",
+      "final_home": 1,
+      "final_away": 2,
+      "total_goals": 3
+    },
+    {
+      "fixture": "Bayer Leverkusen vs FC Augsburg",
+      "league": "Bundesliga",
+      "kickoff": "2026-04-18 09:30",
+      "event_id": "746980",
+      "espn_slug": "ger.1",
+      "market": "Under 4.5 Goals",
+      "dc_key": null,
+      "odds": 1.13,
+      "consensus": 89.3,
+      "weakest": 86.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 93.6,
+          "reasoning": "Bayer Leverkusen concede 0.9/g, FC Augsburg concede 1.5/g (combined 1.20). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 93.5,
+          "reasoning": "Poisson xG 11.16+3.85=15.01. Simulation says 94% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 86.0,
+          "reasoning": "Combined scoring 4.1 gpg, form gap 7 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 92.5,
+          "reasoning": "Market price 1.13 -> implied 88%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 88.0,
+          "reasoning": "Rating gap 230, total scoring 4.1 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 89.3,
+          "reasoning": "5 specialists avg 91%, weakest 86%. Consensus 89%."
+        }
+      ],
+      "result": "won",
+      "score": "1-2",
+      "final_home": 1,
+      "final_away": 2,
+      "total_goals": 3
+    },
+    {
+      "fixture": "Tottenham Hotspur vs Brighton & Hove Albion",
+      "league": "Premier League",
+      "kickoff": "2026-04-18 12:30",
+      "event_id": "740920",
+      "espn_slug": "eng.1",
+      "market": "Under 4.5 Goals",
+      "dc_key": null,
+      "odds": 1.21,
+      "consensus": 88.5,
+      "weakest": 86.6,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 92.5,
+          "reasoning": "Tottenham Hotspur concede 1.3/g, Brighton & Hove Albion concede 1.4/g (combined 1.35). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 87.4,
+          "reasoning": "Poisson xG 9.03+5.89=14.92. Simulation says 87% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.8 gpg, form gap 2 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 86.6,
+          "reasoning": "Market price 1.21 -> implied 83%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 88.0,
+          "reasoning": "Rating gap 50, total scoring 3.8 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 88.5,
+          "reasoning": "5 specialists avg 89%, weakest 87%. Consensus 89%."
+        }
+      ],
+      "result": "won",
+      "score": "2-2",
+      "final_home": 2,
+      "final_away": 2,
+      "total_goals": 4
+    }
+  ],
+  "slip_result": "won",
+  "profit": 6.27,
+  "payout": 16.27
+}

@@ -1,0 +1,168 @@
+{
+  "date": "2026-04-18",
+  "market": "o15",
+  "generated_at": "2026-04-18T16:04:05",
+  "total_odds": 1.818,
+  "avg_confidence": 81.7,
+  "legs": [
+    {
+      "fixture": "AS Roma vs Atalanta",
+      "league": "Serie A",
+      "kickoff": "2026-04-18 14:45",
+      "event_id": "737108",
+      "espn_slug": "ita.1",
+      "market": "Over 1.5 Goals",
+      "dc_key": null,
+      "odds": 1.15,
+      "consensus": 83.6,
+      "weakest": 72.5,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 72.5,
+          "reasoning": "AS Roma concede 1.2/g, Atalanta concede 1.3/g (combined 1.25). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 92.5,
+          "reasoning": "Poisson xG 8.04+6.36=14.41. Simulation says 93% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 94.0,
+          "reasoning": "Combined scoring 4.1 gpg, form gap 1 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 91.0,
+          "reasoning": "Market price 1.15 -> implied 87%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 92.0,
+          "reasoning": "Rating gap 30, total scoring 4.1 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 83.6,
+          "reasoning": "5 specialists avg 88%, weakest 72%. Consensus 84%."
+        }
+      ],
+      "result": "pending",
+      "score": "1-1"
+    },
+    {
+      "fixture": "Chelsea vs Manchester United",
+      "league": "Premier League",
+      "kickoff": "2026-04-18 15:00",
+      "event_id": "740922",
+      "espn_slug": "eng.1",
+      "market": "Over 1.5 Goals",
+      "dc_key": null,
+      "odds": 1.18,
+      "consensus": 82.3,
+      "weakest": 71.1,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 71.1,
+          "reasoning": "Chelsea concede 1.1/g, Manchester United concede 1.2/g (combined 1.15). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 89.7,
+          "reasoning": "Poisson xG 7.63+5.33=12.96. Simulation says 90% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 94.0,
+          "reasoning": "Combined scoring 3.7 gpg, form gap 1 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 88.7,
+          "reasoning": "Market price 1.18 -> implied 85%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 92.0,
+          "reasoning": "Rating gap 20, total scoring 3.7 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 82.3,
+          "reasoning": "5 specialists avg 87%, weakest 71%. Consensus 82%."
+        }
+      ],
+      "result": "pending",
+      "score": "0-1"
+    },
+    {
+      "fixture": "Lille vs Nice",
+      "league": "Ligue 1",
+      "kickoff": "2026-04-18 15:05",
+      "event_id": "746675",
+      "espn_slug": "fra.1",
+      "market": "Over 1.5 Goals",
+      "dc_key": null,
+      "odds": 1.34,
+      "consensus": 79.3,
+      "weakest": 74.6,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 74.6,
+          "reasoning": "Lille concede 1.4/g, Nice concede 1.4/g (combined 1.40). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 79.3,
+          "reasoning": "Poisson xG 7.22+5.60=12.82. Simulation says 79% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 90.0,
+          "reasoning": "Combined scoring 2.8 gpg, form gap 0 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 78.6,
+          "reasoning": "Market price 1.34 -> implied 75%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 84.0,
+          "reasoning": "Rating gap 0, total scoring 2.8 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 79.3,
+          "reasoning": "5 specialists avg 81%, weakest 75%. Consensus 79%."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    }
+  ],
+  "slip_result": "pending",
+  "profit": 0.0,
+  "payout": 0.0
+}

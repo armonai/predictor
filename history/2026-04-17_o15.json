@@ -1,0 +1,177 @@
+{
+  "date": "2026-04-17",
+  "market": "o15",
+  "generated_at": "2026-04-17T04:36:21",
+  "total_odds": 2.442,
+  "avg_confidence": 79.6,
+  "legs": [
+    {
+      "fixture": "Sassuolo vs Como",
+      "league": "Serie A",
+      "kickoff": "2026-04-17 12:30",
+      "event_id": "737107",
+      "espn_slug": "ita.1",
+      "market": "Over 1.5 Goals",
+      "dc_key": null,
+      "odds": 1.36,
+      "consensus": 80.2,
+      "weakest": 77.4,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 77.4,
+          "reasoning": "Sassuolo concede 1.8/g, Como concede 1.4/g (combined 1.60). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 77.7,
+          "reasoning": "Poisson xG 6.74+7.00=13.74. Simulation says 78% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 90.0,
+          "reasoning": "Combined scoring 2.7 gpg, form gap 3 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 77.5,
+          "reasoning": "Market price 1.36 -> implied 74%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 84.0,
+          "reasoning": "Rating gap 120, total scoring 2.7 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 80.2,
+          "reasoning": "5 specialists avg 81%, weakest 77%. Consensus 80%."
+        }
+      ],
+      "result": "won",
+      "score": "2-1",
+      "final_home": 2,
+      "final_away": 1,
+      "total_goals": 3
+    },
+    {
+      "fixture": "St. Pauli vs FC Cologne",
+      "league": "Bundesliga",
+      "kickoff": "2026-04-17 14:30",
+      "event_id": "746984",
+      "espn_slug": "ger.1",
+      "market": "Over 1.5 Goals",
+      "dc_key": null,
+      "odds": 1.34,
+      "consensus": 79.3,
+      "weakest": 74.6,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 74.6,
+          "reasoning": "St. Pauli concede 1.4/g, FC Cologne concede 1.4/g (combined 1.40). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 79.3,
+          "reasoning": "Poisson xG 7.22+5.60=12.82. Simulation says 79% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 90.0,
+          "reasoning": "Combined scoring 2.8 gpg, form gap 0 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 78.6,
+          "reasoning": "Market price 1.34 -> implied 75%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 84.0,
+          "reasoning": "Rating gap 0, total scoring 2.8 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 79.3,
+          "reasoning": "5 specialists avg 81%, weakest 75%. Consensus 79%."
+        }
+      ],
+      "result": "won",
+      "score": "1-1",
+      "final_home": 1,
+      "final_away": 1,
+      "total_goals": 2
+    },
+    {
+      "fixture": "Lens vs Toulouse",
+      "league": "Ligue 1",
+      "kickoff": "2026-04-17 14:45",
+      "event_id": "746674",
+      "espn_slug": "fra.1",
+      "market": "Over 1.5 Goals",
+      "dc_key": null,
+      "odds": 1.34,
+      "consensus": 79.3,
+      "weakest": 74.6,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 74.6,
+          "reasoning": "Lens concede 1.4/g, Toulouse concede 1.4/g (combined 1.40). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 79.3,
+          "reasoning": "Poisson xG 7.22+5.60=12.82. Simulation says 79% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 90.0,
+          "reasoning": "Combined scoring 2.8 gpg, form gap 0 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 78.6,
+          "reasoning": "Market price 1.34 -> implied 75%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 84.0,
+          "reasoning": "Rating gap 0, total scoring 2.8 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 79.3,
+          "reasoning": "5 specialists avg 81%, weakest 75%. Consensus 79%."
+        }
+      ],
+      "result": "won",
+      "score": "3-2",
+      "final_home": 3,
+      "final_away": 2,
+      "total_goals": 5
+    }
+  ],
+  "slip_result": "won",
+  "profit": 14.42,
+  "payout": 24.42
+}
