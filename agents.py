@@ -23,14 +23,7 @@ PREFERRED_LEGS = 3
 MARKET_LABELS = {
     "U4.5": "Under 4.5 Goals",
     "O1.5": "Over 1.5 Goals",
-    "1X": "Double Chance — Home or Draw",
-    "X2": "Double Chance — Draw or Away",
-    "12": "Double Chance — Home or Away",
-    "DC": "Double Chance",
 }
-
-DC_KEYS = ("1X", "X2", "12")
-DC_LABELS = {"1X": "Home or Draw", "X2": "Draw or Away", "12": "Home or Away"}
 
 
 @dataclass
@@ -81,15 +74,6 @@ class AgentSlip:
         return sum(leg.analysis.consensus_prob * 100 for leg in self.legs) / len(self.legs)
 
 
-def best_dc_key(match: Match) -> str:
-    """Pick the strongest double-chance option for this fixture."""
-    probs = model_probabilities(match)
-    options = {k: probs.get(k, 0) for k in DC_KEYS if k in match.odds}
-    if not options:
-        options = {k: probs.get(k, 0) for k in DC_KEYS}
-    return max(options, key=options.get)
-
-
 class Agent(ABC):
     name: str
     specialty: str
@@ -124,19 +108,7 @@ class DefenceAgent(Agent):
         h = match.home.goals_conceded_avg
         a = match.away.goals_conceded_avg
         combined = (h + a) / 2
-        if self.market == "DC":
-            dc = best_dc_key(match)
-            if dc == "1X":
-                prob = 0.70 + (a - h) * 0.06
-            elif dc == "X2":
-                prob = 0.70 + (h - a) * 0.06
-            else:
-                prob = 0.65 + abs(h - a) * 0.08
-            reasoning = (
-                f"{match.home.name} concede {h:.1f}/g, {match.away.name} concede {a:.1f}/g. "
-                f"Defensive edge favors {DC_LABELS[dc]}."
-            )
-        elif self.market == "O1.5":
+        if self.market == "O1.5":
             prob = 0.55 + combined * 0.14
             reasoning = (
                 f"{match.home.name} concede {h:.1f}/g, {match.away.name} concede {a:.1f}/g "
@@ -160,21 +132,13 @@ class GoalsAgent(Agent):
 
     def analyze(self, match: Match) -> Verdict:
         probs = model_probabilities(match)
+        prob = probs[self.market]
         xg = probs["_xg"]
-        if self.market == "DC":
-            dc = best_dc_key(match)
-            prob = probs[dc]
-            reasoning = (
-                f"xG {xg['home']:.2f} vs {xg['away']:.2f}. "
-                f"Model gives {DC_LABELS[dc]} {prob:.0%} probability."
-            )
-        else:
-            prob = probs[self.market]
-            label = "under 4.5" if self.market == "U4.5" else "over 1.5"
-            reasoning = (
-                f"Poisson xG {xg['home']:.2f}+{xg['away']:.2f}={xg['total']:.2f}. "
-                f"Simulation says {prob:.0%} of games end {label}."
-            )
+        label = "under 4.5" if self.market == "U4.5" else "over 1.5"
+        reasoning = (
+            f"Poisson xG {xg['home']:.2f}+{xg['away']:.2f}={xg['total']:.2f}. "
+            f"Simulation says {prob:.0%} of games end {label}."
+        )
         return self._verdict(match, prob, reasoning)
 
 
@@ -188,22 +152,7 @@ class FormAgent(Agent):
     def analyze(self, match: Match) -> Verdict:
         total_gs = match.home.goals_scored_avg + match.away.goals_scored_avg
         form_gap = abs(match.home.last5_points - match.away.last5_points)
-        if self.market == "DC":
-            dc = best_dc_key(match)
-            home_pts = match.home.last5_points
-            away_pts = match.away.last5_points
-            if dc == "1X":
-                prob = 0.72 + (home_pts - away_pts) * 0.015
-            elif dc == "X2":
-                prob = 0.72 + (away_pts - home_pts) * 0.015
-            else:
-                prob = 0.65 + form_gap * 0.012
-            reasoning = (
-                f"Form {home_pts} vs {away_pts} pts (gap {form_gap}). "
-                f"Trending toward {DC_LABELS[dc]}."
-            )
-            return self._verdict(match, prob, reasoning)
-        elif self.market == "O1.5":
+        if self.market == "O1.5":
             if total_gs < 1.8:
                 prob = 0.72
             elif total_gs < 2.5:
@@ -240,15 +189,9 @@ class MarketAgent(Agent):
     emoji = "💹"
 
     def analyze(self, match: Match) -> Verdict:
-        if self.market == "DC":
-            dc = best_dc_key(match)
-            price = match.odds.get(dc)
-        else:
-            dc = None
-            price = match.odds.get(self.market)
-        label = DC_LABELS[dc] if dc else self.market
+        price = match.odds.get(self.market)
         if not price:
-            return self._verdict(match, 0.0, f"No {label} market available.")
+            return self._verdict(match, 0.0, f"No {self.market} market available.")
         implied = 1 / price
         prob = min(0.98, implied + 0.04)
         reasoning = (
@@ -268,20 +211,7 @@ class TempoAgent(Agent):
     def analyze(self, match: Match) -> Verdict:
         rating_gap = abs(match.home.rating - match.away.rating)
         gs_total = match.home.goals_scored_avg + match.away.goals_scored_avg
-        if self.market == "DC":
-            dc = best_dc_key(match)
-            if rating_gap > 300:
-                prob = 0.90
-            elif rating_gap > 150:
-                prob = 0.82
-            else:
-                prob = 0.72
-            reasoning = (
-                f"Rating gap {rating_gap}. "
-                f"{'Clear favourite — safe DC cover.' if rating_gap > 200 else 'Close match — DC adds insurance.'}"
-            )
-            return self._verdict(match, prob, reasoning)
-        elif self.market == "O1.5":
+        if self.market == "O1.5":
             if rating_gap > 400:
                 prob = 0.91  # mismatch usually yields 2+ goals
             elif gs_total >= 3.5:
@@ -344,13 +274,8 @@ def analyse_fixtures(matches: Iterable[Match], market: str = "U4.5") -> list[Mat
     specialists, oracle = build_panel(market)
     results: list[MatchAnalysis] = []
     for m in matches:
-        if market == "DC":
-            dc = best_dc_key(m)
-            odds_val = m.odds.get(dc)
-            mkt_label = dc
-        else:
-            odds_val = m.odds.get(market)
-            mkt_label = market
+        odds_val = m.odds.get(market)
+        mkt_label = market
         verdicts = [a.analyze(m) for a in specialists]
         consensus = oracle.analyze(m)
         all_verdicts = verdicts + [consensus]
@@ -454,11 +379,6 @@ def build_under45_slip(matches, target=TARGET_ACCA, threshold=CONSENSUS_THRESHOL
 def build_over15_slip(matches, target=TARGET_ACCA, threshold=CONSENSUS_THRESHOLD,
                       preferred_legs=PREFERRED_LEGS):
     return build_market_slip(matches, "O1.5", target, threshold, preferred_legs)
-
-
-def build_dc_slip(matches, target=TARGET_ACCA, threshold=CONSENSUS_THRESHOLD,
-                  preferred_legs=PREFERRED_LEGS):
-    return build_market_slip(matches, "DC", target, threshold, preferred_legs)
 
 
 def format_slip(slip: AgentSlip, target: float = TARGET_ACCA) -> str:

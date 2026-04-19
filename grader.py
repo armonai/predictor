@@ -81,16 +81,6 @@ def _leg_wins_totals(market: str, total: int) -> bool:
     return total <= 4  # u45
 
 
-def _dc_wins(dc_key: str, home_goals: int, away_goals: int) -> bool:
-    """Grade a Double Chance leg. dc_key is '1X', 'X2', or '12'."""
-    if home_goals > away_goals:
-        result = "1"
-    elif home_goals == away_goals:
-        result = "X"
-    else:
-        result = "2"
-    return result in dc_key
-
 
 def _grade_leg(leg: dict, market: str) -> dict:
     event_id = leg.get("event_id") or leg.get("match", {}).get("event_id")
@@ -112,19 +102,13 @@ def _grade_leg(leg: dict, market: str) -> dict:
     leg["final_away"] = away_goals
     leg["total_goals"] = total
     leg["score"] = f"{home_goals}-{away_goals}"
-    if market == "dc":
-        dc_key = leg.get("dc_key") or "1X"
-        leg["result"] = "won" if _dc_wins(dc_key, home_goals, away_goals) else "lost"
-    else:
-        leg["result"] = "won" if _leg_wins_totals(market, total) else "lost"
+    leg["result"] = "won" if _leg_wins_totals(market, total) else "lost"
     return leg
 
 
 def _market_from_path(path: Path) -> str:
     """u45 / o15 / dc — falls back to u45 for legacy unsuffixed files."""
     stem = path.stem
-    if stem.endswith("_dc"):
-        return "dc"
     if stem.endswith("_o15"):
         return "o15"
     if stem.endswith("_u45"):
@@ -230,15 +214,13 @@ def _summarise(paths: list[Path]) -> dict:
 
 
 def performance_summary() -> dict:
-    """Per-market performance. Keys: u45, o15, dc, combined."""
+    """Per-market performance. Keys: u45, o15, combined."""
     u45 = _summarise(_market_snapshots("u45"))
     o15 = _summarise(_market_snapshots("o15"))
-    dc = _summarise(_market_snapshots("dc"))
-    all_markets = [u45, o15, dc]
+    all_markets = [u45, o15]
     return {
         "u45": u45,
         "o15": o15,
-        "dc": dc,
         "combined": {
             "total_profit": round(sum(m["total_profit"] for m in all_markets), 2),
             "won": sum(m["won"] for m in all_markets),

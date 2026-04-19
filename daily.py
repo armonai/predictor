@@ -29,7 +29,7 @@ CACHE = HERE / "latest.json"
 SOURCE = HERE / "sample_matches.json"
 HISTORY = HERE / "history"
 
-MARKETS = (("u45", "U4.5"), ("o15", "O1.5"), ("dc", "DC"))
+MARKETS = (("u45", "U4.5"), ("o15", "O1.5"))
 
 
 def _migrate_legacy_history() -> None:
@@ -62,7 +62,6 @@ def _market_payload(slip: AgentSlip, analyses: list, market_key: str) -> dict:
                 "event_id": leg.analysis.match.event_id,
                 "espn_slug": leg.analysis.match.espn_slug,
                 "market": MARKET_LABELS.get(leg.analysis.market, leg.analysis.market),
-                "dc_key": leg.analysis.market if market_key == "dc" else None,
                 "odds": leg.odds,
                 "consensus": round(leg.analysis.consensus_prob * 100, 1),
                 "weakest": round(leg.analysis.weakest_prob * 100, 1),

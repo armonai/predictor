@@ -22,7 +22,6 @@ PORT = 8000
 MARKET_META = {
     "u45": {"title": "Under 4.5 accumulator", "tag": "U4.5", "emoji": "🛡"},
     "o15": {"title": "Over 1.5 accumulator",  "tag": "O1.5", "emoji": "⚽"},
-    "dc":  {"title": "Double Chance accumulator", "tag": "DC", "emoji": "🎯"},
 }
 
 
@@ -125,7 +124,7 @@ def render(payload: dict) -> str:
       <a href="/history">Performance</a>
     </nav>"""
     agents_html = "".join(_agent_card(a) for a in payload["panel"])
-    sections_html = "".join(_market_section(k, payload["markets"][k]) for k in ("u45", "o15", "dc"))
+    sections_html = "".join(_market_section(k, payload["markets"][k]) for k in ("u45", "o15"))
     # Shared "all analysed fixtures" table uses the U4.5 analysis set (same fixture list).
     u45 = payload["markets"]["u45"]
     matches_html = "".join(_match_card(m, "U4.5") for m in u45["all_matches"])
@@ -221,7 +220,7 @@ def render(payload: dict) -> str:
   <header>
     <div>
       <h1>⚽ Soccer Agent Panel
-        <small>Under 4.5 · Over 1.5 · Double Chance accumulators · generated {html.escape(payload['generated_at'])}</small>
+        <small>Under 4.5 &amp; Over 1.5 accumulators · generated {html.escape(payload['generated_at'])}</small>
       </h1>
     </div>
     <form method="post" action="/refresh"><button type="submit">↻ Refresh today's games</button></form>
@@ -297,7 +296,6 @@ def render_history() -> str:
 
     u45_section = _history_section("u45", perf["u45"])
     o15_section = _history_section("o15", perf["o15"])
-    dc_section = _history_section("dc", perf["dc"])
     combined = perf["combined"]
     combined_neg = "neg" if combined["total_profit"] < 0 else ""
 
@@ -360,7 +358,6 @@ def render_history() -> str:
 
   {u45_section}
   {o15_section}
-  {dc_section}
 </div></body></html>"""
 
 

@@ -1,0 +1,165 @@
+{
+  "date": "2026-04-19",
+  "market": "o15",
+  "generated_at": "2026-04-19T06:13:54",
+  "total_odds": 1.54,
+  "avg_confidence": 82.9,
+  "legs": [
+    {
+      "fixture": "Bayern Munich vs VfB Stuttgart",
+      "league": "Bundesliga",
+      "kickoff": "2026-04-19 11:30",
+      "event_id": "746983",
+      "espn_slug": "ger.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.09,
+      "consensus": 84.0,
+      "weakest": 70.4,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 70.4,
+          "reasoning": "Bayern Munich concede 1.0/g, VfB Stuttgart concede 1.2/g (combined 1.10). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 97.2,
+          "reasoning": "Poisson xG 9.84+5.57=15.41. Simulation says 97% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 94.0,
+          "reasoning": "Combined scoring 5.3 gpg, form gap 2 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 95.7,
+          "reasoning": "Market price 1.09 -> implied 92%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 92.0,
+          "reasoning": "Rating gap 100, total scoring 5.3 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 84.0,
+          "reasoning": "5 specialists avg 90%, weakest 70%. Consensus 84%."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Paris Saint-Germain vs Lyon",
+      "league": "Ligue 1",
+      "kickoff": "2026-04-19 14:45",
+      "event_id": "746680",
+      "espn_slug": "fra.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.13,
+      "consensus": 83.4,
+      "weakest": 71.1,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 71.1,
+          "reasoning": "Paris Saint-Germain concede 0.9/g, Lyon concede 1.4/g (combined 1.15). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 93.6,
+          "reasoning": "Poisson xG 10.50+4.16=14.66. Simulation says 94% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 94.0,
+          "reasoning": "Combined scoring 4.3 gpg, form gap 5 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 92.5,
+          "reasoning": "Market price 1.13 -> implied 88%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 92.0,
+          "reasoning": "Rating gap 160, total scoring 4.3 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 83.4,
+          "reasoning": "5 specialists avg 89%, weakest 71%. Consensus 83%."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Aston Villa vs Sunderland",
+      "league": "Premier League",
+      "kickoff": "2026-04-19 09:00",
+      "event_id": "740919",
+      "espn_slug": "eng.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.25,
+      "consensus": 81.4,
+      "weakest": 76.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 76.0,
+          "reasoning": "Aston Villa concede 1.3/g, Sunderland concede 1.7/g (combined 1.50). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 84.7,
+          "reasoning": "Poisson xG 10.64+4.54=15.17. Simulation says 85% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 90.0,
+          "reasoning": "Combined scoring 3.2 gpg, form gap 6 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 84.0,
+          "reasoning": "Market price 1.25 -> implied 80%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 84.0,
+          "reasoning": "Rating gap 260, total scoring 3.2 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 81.4,
+          "reasoning": "5 specialists avg 84%, weakest 76%. Consensus 81%."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    }
+  ],
+  "slip_result": "pending",
+  "profit": 0.0,
+  "payout": 0.0
+}

@@ -1,0 +1,165 @@
+{
+  "date": "2026-04-19",
+  "market": "u45",
+  "generated_at": "2026-04-19T06:13:54",
+  "total_odds": 1.654,
+  "avg_confidence": 89.6,
+  "legs": [
+    {
+      "fixture": "Aston Villa vs Sunderland",
+      "league": "Premier League",
+      "kickoff": "2026-04-19 09:00",
+      "event_id": "740919",
+      "espn_slug": "eng.1",
+      "market": "Under 4.5 Goals",
+      "odds": 1.15,
+      "consensus": 91.8,
+      "weakest": 91.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 91.5,
+          "reasoning": "Aston Villa concede 1.3/g, Sunderland concede 1.7/g (combined 1.50). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 92.2,
+          "reasoning": "Poisson xG 10.64+4.54=15.17. Simulation says 92% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.2 gpg, form gap 6 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 91.0,
+          "reasoning": "Market price 1.15 -> implied 87%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 94.0,
+          "reasoning": "Rating gap 260, total scoring 3.2 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 91.8,
+          "reasoning": "5 specialists avg 92%, weakest 91%. Consensus 92%."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Paris Saint-Germain vs Lyon",
+      "league": "Ligue 1",
+      "kickoff": "2026-04-19 14:45",
+      "event_id": "746680",
+      "espn_slug": "fra.1",
+      "market": "Under 4.5 Goals",
+      "odds": 1.16,
+      "consensus": 88.7,
+      "weakest": 86.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 94.0,
+          "reasoning": "Paris Saint-Germain concede 0.9/g, Lyon concede 1.4/g (combined 1.15). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 91.3,
+          "reasoning": "Poisson xG 10.50+4.16=14.66. Simulation says 91% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 86.0,
+          "reasoning": "Combined scoring 4.3 gpg, form gap 5 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 90.2,
+          "reasoning": "Market price 1.16 -> implied 86%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 88.0,
+          "reasoning": "Rating gap 160, total scoring 4.3 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 88.7,
+          "reasoning": "5 specialists avg 90%, weakest 86%. Consensus 89%."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Nottingham Forest vs Burnley",
+      "league": "Premier League",
+      "kickoff": "2026-04-19 09:00",
+      "event_id": "740917",
+      "espn_slug": "eng.1",
+      "market": "Under 4.5 Goals",
+      "odds": 1.24,
+      "consensus": 88.3,
+      "weakest": 84.7,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 89.0,
+          "reasoning": "Nottingham Forest concede 1.7/g, Burnley concede 2.0/g (combined 1.85). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 85.6,
+          "reasoning": "Poisson xG 9.17+5.02=14.19. Simulation says 86% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 96.0,
+          "reasoning": "Combined scoring 2.1 gpg, form gap 2 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 84.6,
+          "reasoning": "Market price 1.24 -> implied 81%; adjusted for bookmaker margin."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 94.0,
+          "reasoning": "Rating gap 270, total scoring 2.1 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 88.3,
+          "reasoning": "5 specialists avg 90%, weakest 85%. Consensus 88%."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    }
+  ],
+  "slip_result": "pending",
+  "profit": 0.0,
+  "payout": 0.0
+}
