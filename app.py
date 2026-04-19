@@ -2,12 +2,19 @@
 
 Run:  python app.py
 Open: http://localhost:8000
+
+Authentication: create config.json alongside app.py with:
+  {"auth_user": "admin", "auth_pass": "your-password"}
+If config.json is missing or has no auth fields, the app runs without auth.
 """
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import html
 import json
+import secrets
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -17,7 +24,40 @@ import grader
 
 HERE = Path(__file__).parent
 CACHE = HERE / "latest.json"
+CONFIG = HERE / "config.json"
 PORT = 8000
+
+
+def _load_config() -> dict:
+    """Load config.json if it exists."""
+    if not CONFIG.exists():
+        return {}
+    try:
+        return json.loads(CONFIG.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _load_auth(cfg: dict) -> tuple[str, str] | None:
+    """Return (username, password) from config, or None if unset."""
+    user = cfg.get("auth_user", "").strip()
+    pw = cfg.get("auth_pass", "").strip()
+    if user and pw:
+        return user, pw
+    return None
+
+
+def _load_allowed_ips(cfg: dict) -> set[str] | None:
+    """Return set of allowed IPs, or None if unrestricted."""
+    ips = cfg.get("allowed_ips", [])
+    if not ips:
+        return None
+    return set(ips)
+
+
+_CFG = _load_config()
+AUTH_CREDS = _load_auth(_CFG)
+ALLOWED_IPS = _load_allowed_ips(_CFG)
 
 MARKET_META = {
     "u45": {"title": "Under 4.5 accumulator", "tag": "U4.5", "emoji": "🛡"},
@@ -362,6 +402,47 @@ def render_history() -> str:
 
 
 class Handler(BaseHTTPRequestHandler):
+    def _check_ip(self) -> bool:
+        """Return True if client IP is allowed (or IP filtering is disabled)."""
+        if ALLOWED_IPS is None:
+            return True
+        client_ip = self.client_address[0]
+        return client_ip in ALLOWED_IPS or client_ip in ("127.0.0.1", "::1")
+
+    def _send_403(self) -> None:
+        self.send_response(403)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        body = b"<h1>403 Forbidden</h1>"
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _check_auth(self) -> bool:
+        """Return True if authenticated (or auth is disabled)."""
+        if AUTH_CREDS is None:
+            return True
+        auth_header = self.headers.get("Authorization", "")
+        if not auth_header.startswith("Basic "):
+            return False
+        try:
+            decoded = base64.b64decode(auth_header[6:]).decode("utf-8")
+            user, pw = decoded.split(":", 1)
+            expected_user, expected_pw = AUTH_CREDS
+            user_ok = secrets.compare_digest(user, expected_user)
+            pw_ok = secrets.compare_digest(pw, expected_pw)
+            return user_ok and pw_ok
+        except Exception:
+            return False
+
+    def _send_401(self) -> None:
+        self.send_response(401)
+        self.send_header("WWW-Authenticate", 'Basic realm="Soccer Predictor"')
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        body = b"<h1>401 Unauthorized</h1>"
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def _send_html(self, body: str, status: int = 200) -> None:
         data = body.encode("utf-8")
         self.send_response(status)
@@ -371,6 +452,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self) -> None:
+        if not self._check_ip():
+            return self._send_403()
+        if not self._check_auth():
+            return self._send_401()
         if self.path in ("/", "/index.html"):
             self._send_html(render(get_payload()))
         elif self.path == "/history":
@@ -394,6 +479,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send_html("<h1>404</h1>", 404)
 
     def do_POST(self) -> None:
+        if not self._check_ip():
+            return self._send_403()
+        if not self._check_auth():
+            return self._send_401()
         if self.path == "/refresh":
             get_payload(force=True)
             self.send_response(303)
