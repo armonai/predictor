@@ -16,7 +16,7 @@ from typing import Iterable
 
 from predictor import Match, model_probabilities
 
-CONSENSUS_THRESHOLD = 0.90
+CONSENSUS_THRESHOLD = 0.82
 TARGET_ACCA = 1.5
 PREFERRED_LEGS = 3
 
