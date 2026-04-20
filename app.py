@@ -1,4 +1,4 @@
-"""Zero-dependency soccer prediction UI with specialist agent panel.
+"""Zero-dependency predictor UI with specialist agent panel.
 
 Run:  python app.py
 Open: http://localhost:8000
@@ -173,7 +173,7 @@ def render(payload: dict) -> str:
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>⚽ Soccer Agent Panel</title>
+<title>⚽ Agent Panel — Predictor</title>
 <style>
   :root {{ color-scheme: dark; }}
   * {{ box-sizing: border-box; }}
@@ -259,7 +259,7 @@ def render(payload: dict) -> str:
 <div class="wrap">
   <header>
     <div>
-      <h1>⚽ Soccer Agent Panel
+      <h1>⚽ Agent Panel
         <small>Under 4.5 &amp; Over 1.5 accumulators · generated {html.escape(payload['generated_at'])}</small>
       </h1>
     </div>
@@ -341,7 +341,7 @@ def render_history() -> str:
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/>
-<title>Performance — Soccer Predictor</title>
+<title>Performance — Predictor</title>
 <style>
   :root {{ color-scheme: dark; }}
   * {{ box-sizing: border-box; }}
@@ -436,7 +436,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _send_401(self) -> None:
         self.send_response(401)
-        self.send_header("WWW-Authenticate", 'Basic realm="Soccer Predictor"')
+        self.send_header("WWW-Authenticate", 'Basic realm="Predictor"')
         self.send_header("Content-Type", "text/html; charset=utf-8")
         body = b"<h1>401 Unauthorized</h1>"
         self.send_header("Content-Length", str(len(body)))

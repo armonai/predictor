@@ -1,4 +1,4 @@
-"""Daily fixture scout — pulls today's soccer games from ESPN's public API.
+"""Daily fixture scout — pulls today's games from ESPN's public API.
 
 Zero API key required. ESPN's scoreboard endpoint is the same JSON their
 own website consumes. For each major European league we fetch the day's

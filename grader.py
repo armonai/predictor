@@ -214,7 +214,7 @@ def _summarise(paths: list[Path]) -> dict:
 
 
 def performance_summary() -> dict:
-    """Per-market performance. Keys: u45, o15, combined."""
+    """Per-market performance. Keys: u45, o15, combined, calibration."""
     u45 = _summarise(_market_snapshots("u45"))
     o15 = _summarise(_market_snapshots("o15"))
     all_markets = [u45, o15]
@@ -226,6 +226,65 @@ def performance_summary() -> dict:
             "won": sum(m["won"] for m in all_markets),
             "lost": sum(m["lost"] for m in all_markets),
             "pending": sum(m["pending"] for m in all_markets),
+        },
+        "calibration": calibration_report(),
+    }
+
+
+_CALIB_BUCKETS = ((70, 80), (80, 85), (85, 90), (90, 95), (95, 101))
+
+
+def calibration_report() -> dict:
+    """Bucket per-leg consensus bands and report actual win rates.
+
+    Answers "when we say 90%, do we actually hit 90%?" Over-confident agents
+    show up as buckets where win_rate << band midpoint. Fit a correction
+    once you have >30 settled legs per bucket.
+    """
+    if not HISTORY.exists():
+        return {"per_market": {}, "overall": {}}
+
+    per_market: dict[str, dict] = {}
+    overall: dict[str, list[int]] = {f"{lo}-{hi}": [] for lo, hi in _CALIB_BUCKETS}
+
+    for market in MARKETS:
+        buckets = {f"{lo}-{hi}": [] for lo, hi in _CALIB_BUCKETS}
+        for path in _market_snapshots(market):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for leg in data.get("legs", []):
+                result = leg.get("result")
+                if result not in ("won", "lost"):
+                    continue
+                try:
+                    c = float(leg.get("consensus", 0))
+                except (TypeError, ValueError):
+                    continue
+                for lo, hi in _CALIB_BUCKETS:
+                    if lo <= c < hi:
+                        outcome = 1 if result == "won" else 0
+                        buckets[f"{lo}-{hi}"].append(outcome)
+                        overall[f"{lo}-{hi}"].append(outcome)
+                        break
+        per_market[market] = {
+            band: {
+                "n": len(outcomes),
+                "won": sum(outcomes),
+                "win_rate": round(sum(outcomes) / len(outcomes) * 100, 1)
+                if outcomes else None,
+            }
+            for band, outcomes in buckets.items()
+        }
+
+    return {
+        "per_market": per_market,
+        "overall": {
+            band: {
+                "n": len(outcomes),
+                "won": sum(outcomes),
+                "win_rate": round(sum(outcomes) / len(outcomes) * 100, 1)
+                if outcomes else None,
+            }
+            for band, outcomes in overall.items()
         },
     }
 

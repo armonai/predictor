@@ -53,8 +53,11 @@
           "reasoning": "5 specialists avg 92%, weakest 91%. Consensus 92%."
         }
       ],
-      "result": "pending",
-      "score": "0-0"
+      "result": "lost",
+      "score": "4-3",
+      "final_home": 4,
+      "final_away": 3,
+      "total_goals": 7
     },
     {
       "fixture": "Paris Saint-Germain vs Lyon",
@@ -104,8 +107,11 @@
           "reasoning": "5 specialists avg 90%, weakest 86%. Consensus 89%."
         }
       ],
-      "result": "pending",
-      "score": "0-0"
+      "result": "won",
+      "score": "1-2",
+      "final_home": 1,
+      "final_away": 2,
+      "total_goals": 3
     },
     {
       "fixture": "Nottingham Forest vs Burnley",
@@ -155,11 +161,14 @@
           "reasoning": "5 specialists avg 90%, weakest 85%. Consensus 88%."
         }
       ],
-      "result": "pending",
-      "score": "0-0"
+      "result": "lost",
+      "score": "4-1",
+      "final_home": 4,
+      "final_away": 1,
+      "total_goals": 5
     }
   ],
-  "slip_result": "pending",
-  "profit": 0.0,
+  "slip_result": "lost",
+  "profit": -10.0,
   "payout": 0.0
 }

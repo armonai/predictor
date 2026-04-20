@@ -1,562 +1,72 @@
 [
   {
     "match_id": "PRE-001",
-    "event_id": "740919",
+    "event_id": "740923",
     "espn_slug": "eng.1",
     "league": "Premier League",
-    "kickoff": "2026-04-19 09:00",
+    "kickoff": "2026-04-20 15:00",
     "home": {
-      "name": "Aston Villa",
-      "last5_points": 11,
-      "goals_scored_avg": 2.1,
-      "goals_conceded_avg": 1.3,
-      "rating": 1910
-    },
-    "away": {
-      "name": "Sunderland",
-      "last5_points": 5,
-      "goals_scored_avg": 1.1,
-      "goals_conceded_avg": 1.7,
-      "rating": 1650
-    },
-    "odds": {
-      "1": 1.16,
-      "X": 20.52,
-      "2": 29.42,
-      "1X": 1.1,
-      "X2": 12.09,
-      "12": 1.12,
-      "O1.5": 1.25,
-      "U1.5": 6.95,
-      "O2.5": 13.53,
-      "U2.5": 1.15,
-      "O4.5": 13.65,
-      "U4.5": 1.15
-    }
-  },
-  {
-    "match_id": "PRE-002",
-    "event_id": "740925",
-    "espn_slug": "eng.1",
-    "league": "Premier League",
-    "kickoff": "2026-04-19 09:00",
-    "home": {
-      "name": "Everton",
-      "last5_points": 6,
-      "goals_scored_avg": 1.2,
-      "goals_conceded_avg": 1.5,
-      "rating": 1790
-    },
-    "away": {
-      "name": "Liverpool",
-      "last5_points": 12,
-      "goals_scored_avg": 2.5,
-      "goals_conceded_avg": 1.0,
-      "rating": 1995
-    },
-    "odds": {
-      "1": 38.26,
-      "X": 9.2,
-      "2": 1.24,
-      "1X": 7.42,
-      "X2": 1.09,
-      "12": 1.2,
-      "O1.5": 1.18,
-      "U1.5": 10.27,
-      "O2.5": 5.43,
-      "U2.5": 1.32,
-      "O4.5": 5.49,
-      "U4.5": 1.31
-    }
-  },
-  {
-    "match_id": "PRE-003",
-    "event_id": "740917",
-    "espn_slug": "eng.1",
-    "league": "Premier League",
-    "kickoff": "2026-04-19 09:00",
-    "home": {
-      "name": "Nottingham Forest",
-      "last5_points": 5,
-      "goals_scored_avg": 1.2,
-      "goals_conceded_avg": 1.7,
-      "rating": 1770
-    },
-    "away": {
-      "name": "Burnley",
-      "last5_points": 3,
-      "goals_scored_avg": 0.9,
-      "goals_conceded_avg": 2.0,
-      "rating": 1500
-    },
-    "odds": {
-      "1": 1.34,
-      "X": 6.83,
-      "2": 20.56,
-      "1X": 1.12,
-      "X2": 5.13,
-      "12": 1.25,
-      "O1.5": 1.61,
-      "U1.5": 3.09,
-      "O2.5": 7.28,
-      "U2.5": 1.24,
-      "O4.5": 7.36,
-      "U4.5": 1.24
-    }
-  },
-  {
-    "match_id": "PRE-004",
-    "event_id": "740916",
-    "espn_slug": "eng.1",
-    "league": "Premier League",
-    "kickoff": "2026-04-19 11:30",
-    "home": {
-      "name": "Manchester City",
-      "last5_points": 13,
-      "goals_scored_avg": 2.6,
-      "goals_conceded_avg": 0.9,
-      "rating": 2050
-    },
-    "away": {
-      "name": "Arsenal",
-      "last5_points": 12,
-      "goals_scored_avg": 2.3,
-      "goals_conceded_avg": 0.8,
-      "rating": 2010
-    },
-    "odds": {
-      "1": 1.84,
-      "X": 5.11,
-      "2": 4.92,
-      "1X": 1.35,
-      "X2": 2.51,
-      "12": 1.34,
-      "O1.5": 1.1,
-      "U1.5": 27.34,
-      "O2.5": 2.87,
-      "U2.5": 1.68,
-      "O4.5": 2.93,
-      "U4.5": 1.66
-    }
-  },
-  {
-    "match_id": "BUN-005",
-    "event_id": "746985",
-    "espn_slug": "ger.1",
-    "league": "Bundesliga",
-    "kickoff": "2026-04-19 09:30",
-    "home": {
-      "name": "SC Freiburg",
+      "name": "Crystal Palace",
       "last5_points": 7,
+      "goals_scored_avg": 1.3,
+      "goals_conceded_avg": 1.4,
+      "rating": 1810
+    },
+    "away": {
+      "name": "West Ham United",
+      "last5_points": 8,
       "goals_scored_avg": 1.6,
       "goals_conceded_avg": 1.5,
-      "rating": 1800
-    },
-    "away": {
-      "name": "1. FC Heidenheim 1846",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
+      "rating": 1830
     },
     "odds": {
-      "1": 2.24,
-      "X": 4.54,
-      "2": 3.61,
-      "1X": 1.5,
-      "X2": 2.01,
+      "1": 3.4,
+      "X": 4.53,
+      "2": 2.34,
+      "1X": 1.94,
+      "X2": 1.54,
       "12": 1.38,
+      "O1.5": 1.31,
+      "U1.5": 5.53,
+      "O2.5": 4.65,
+      "U2.5": 1.37,
+      "O4.5": 4.7,
+      "U4.5": 1.37
+    }
+  },
+  {
+    "match_id": "SER-002",
+    "event_id": "737111",
+    "espn_slug": "ita.1",
+    "league": "Serie A",
+    "kickoff": "2026-04-20 14:45",
+    "home": {
+      "name": "Lecce",
+      "last5_points": 5,
+      "goals_scored_avg": 1.2,
+      "goals_conceded_avg": 1.7,
+      "rating": 1660
+    },
+    "away": {
+      "name": "Fiorentina",
+      "last5_points": 8,
+      "goals_scored_avg": 1.8,
+      "goals_conceded_avg": 1.3,
+      "rating": 1870
+    },
+    "odds": {
+      "1": 26.96,
+      "X": 5.45,
+      "2": 1.38,
+      "1X": 4.54,
+      "X2": 1.1,
+      "12": 1.32,
       "O1.5": 1.29,
       "U1.5": 5.96,
-      "O2.5": 4.9,
-      "U2.5": 1.35,
-      "O4.5": 4.95,
-      "U4.5": 1.35
-    }
-  },
-  {
-    "match_id": "BUN-006",
-    "event_id": "746983",
-    "espn_slug": "ger.1",
-    "league": "Bundesliga",
-    "kickoff": "2026-04-19 11:30",
-    "home": {
-      "name": "Bayern Munich",
-      "last5_points": 13,
-      "goals_scored_avg": 3.0,
-      "goals_conceded_avg": 1.0,
-      "rating": 2020
-    },
-    "away": {
-      "name": "VfB Stuttgart",
-      "last5_points": 11,
-      "goals_scored_avg": 2.3,
-      "goals_conceded_avg": 1.2,
-      "rating": 1920
-    },
-    "odds": {
-      "1": 1.34,
-      "X": 7.38,
-      "2": 16.15,
-      "1X": 1.13,
-      "X2": 5.06,
-      "12": 1.24,
-      "O1.5": 1.09,
-      "U1.5": 38.25,
-      "O2.5": 11.16,
-      "U2.5": 1.17,
-      "O4.5": 11.24,
-      "U4.5": 1.17
-    }
-  },
-  {
-    "match_id": "BUN-007",
-    "event_id": "746981",
-    "espn_slug": "ger.1",
-    "league": "Bundesliga",
-    "kickoff": "2026-04-19 13:30",
-    "home": {
-      "name": "Borussia M\u00f6nchengladbach",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "away": {
-      "name": "Mainz",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "odds": {
-      "1": 2.2,
-      "X": 4.8,
-      "2": 3.56,
-      "1X": 1.51,
-      "X2": 2.04,
-      "12": 1.36,
-      "O1.5": 1.34,
-      "U1.5": 5.13,
-      "O2.5": 3.79,
-      "U2.5": 1.47,
-      "O4.5": 3.84,
-      "U4.5": 1.46
-    }
-  },
-  {
-    "match_id": "SER-008",
-    "event_id": "737104",
-    "espn_slug": "ita.1",
-    "league": "Serie A",
-    "kickoff": "2026-04-19 06:30",
-    "home": {
-      "name": "Cremonese",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "away": {
-      "name": "Torino",
-      "last5_points": 6,
-      "goals_scored_avg": 1.3,
-      "goals_conceded_avg": 1.2,
-      "rating": 1790
-    },
-    "odds": {
-      "1": 1.96,
-      "X": 5.03,
-      "2": 4.28,
-      "1X": 1.41,
-      "X2": 2.31,
-      "12": 1.34,
-      "O1.5": 1.36,
-      "U1.5": 4.76,
-      "O2.5": 2.78,
-      "U2.5": 1.71,
-      "O4.5": 2.84,
-      "U4.5": 1.69
-    }
-  },
-  {
-    "match_id": "SER-009",
-    "event_id": "737105",
-    "espn_slug": "ita.1",
-    "league": "Serie A",
-    "kickoff": "2026-04-19 09:00",
-    "home": {
-      "name": "Hellas Verona",
-      "last5_points": 4,
-      "goals_scored_avg": 1.0,
-      "goals_conceded_avg": 1.7,
-      "rating": 1640
-    },
-    "away": {
-      "name": "AC Milan",
-      "last5_points": 11,
-      "goals_scored_avg": 2.1,
-      "goals_conceded_avg": 1.1,
-      "rating": 1950
-    },
-    "odds": {
-      "1": 42.36,
-      "X": 10.4,
-      "2": 1.21,
-      "1X": 8.35,
-      "X2": 1.09,
-      "12": 1.18,
-      "O1.5": 1.27,
-      "U1.5": 6.43,
-      "O2.5": 5.34,
-      "U2.5": 1.32,
-      "O4.5": 5.41,
-      "U4.5": 1.32
-    }
-  },
-  {
-    "match_id": "SER-010",
-    "event_id": "737109",
-    "espn_slug": "ita.1",
-    "league": "Serie A",
-    "kickoff": "2026-04-19 12:00",
-    "home": {
-      "name": "Pisa",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "away": {
-      "name": "Genoa",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "odds": {
-      "1": 2.2,
-      "X": 4.8,
-      "2": 3.56,
-      "1X": 1.51,
-      "X2": 2.04,
-      "12": 1.36,
-      "O1.5": 1.34,
-      "U1.5": 5.13,
-      "O2.5": 3.79,
-      "U2.5": 1.47,
-      "O4.5": 3.84,
-      "U4.5": 1.46
-    }
-  },
-  {
-    "match_id": "SER-011",
-    "event_id": "737112",
-    "espn_slug": "ita.1",
-    "league": "Serie A",
-    "kickoff": "2026-04-19 14:45",
-    "home": {
-      "name": "Juventus",
-      "last5_points": 11,
-      "goals_scored_avg": 1.8,
-      "goals_conceded_avg": 0.9,
-      "rating": 1960
-    },
-    "away": {
-      "name": "Bologna",
-      "last5_points": 11,
-      "goals_scored_avg": 1.8,
-      "goals_conceded_avg": 1.1,
-      "rating": 1900
-    },
-    "odds": {
-      "1": 1.85,
-      "X": 5.69,
-      "2": 4.42,
-      "1X": 1.39,
-      "X2": 2.49,
-      "12": 1.3,
-      "O1.5": 1.19,
-      "U1.5": 9.49,
-      "O2.5": 2.79,
-      "U2.5": 1.71,
-      "O4.5": 2.86,
-      "U4.5": 1.68
-    }
-  },
-  {
-    "match_id": "LIG-012",
-    "event_id": "746678",
-    "espn_slug": "fra.1",
-    "league": "Ligue 1",
-    "kickoff": "2026-04-19 09:00",
-    "home": {
-      "name": "AS Monaco",
-      "last5_points": 10,
-      "goals_scored_avg": 2.0,
-      "goals_conceded_avg": 1.2,
-      "rating": 1900
-    },
-    "away": {
-      "name": "AJ Auxerre",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "odds": {
-      "1": 1.3,
-      "X": 7.47,
-      "2": 26.7,
-      "1X": 1.1,
-      "X2": 5.84,
-      "12": 1.24,
-      "O1.5": 1.22,
-      "U1.5": 8.11,
-      "O2.5": 5.98,
-      "U2.5": 1.29,
-      "O4.5": 6.06,
-      "U4.5": 1.28
-    }
-  },
-  {
-    "match_id": "LIG-013",
-    "event_id": "746677",
-    "espn_slug": "fra.1",
-    "league": "Ligue 1",
-    "kickoff": "2026-04-19 11:15",
-    "home": {
-      "name": "Metz",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "away": {
-      "name": "Paris FC",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "odds": {
-      "1": 2.2,
-      "X": 4.8,
-      "2": 3.56,
-      "1X": 1.51,
-      "X2": 2.04,
-      "12": 1.36,
-      "O1.5": 1.34,
-      "U1.5": 5.13,
-      "O2.5": 3.79,
-      "U2.5": 1.47,
-      "O4.5": 3.84,
-      "U4.5": 1.46
-    }
-  },
-  {
-    "match_id": "LIG-014",
-    "event_id": "746679",
-    "espn_slug": "fra.1",
-    "league": "Ligue 1",
-    "kickoff": "2026-04-19 11:15",
-    "home": {
-      "name": "Nantes",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "away": {
-      "name": "Brest",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "odds": {
-      "1": 2.2,
-      "X": 4.8,
-      "2": 3.56,
-      "1X": 1.51,
-      "X2": 2.04,
-      "12": 1.36,
-      "O1.5": 1.34,
-      "U1.5": 5.13,
-      "O2.5": 3.79,
-      "U2.5": 1.47,
-      "O4.5": 3.84,
-      "U4.5": 1.46
-    }
-  },
-  {
-    "match_id": "LIG-015",
-    "event_id": "746681",
-    "espn_slug": "fra.1",
-    "league": "Ligue 1",
-    "kickoff": "2026-04-19 11:15",
-    "home": {
-      "name": "Strasbourg",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "away": {
-      "name": "Stade Rennais",
-      "last5_points": 7,
-      "goals_scored_avg": 1.4,
-      "goals_conceded_avg": 1.4,
-      "rating": 1780
-    },
-    "odds": {
-      "1": 2.2,
-      "X": 4.8,
-      "2": 3.56,
-      "1X": 1.51,
-      "X2": 2.04,
-      "12": 1.36,
-      "O1.5": 1.34,
-      "U1.5": 5.13,
-      "O2.5": 3.79,
-      "U2.5": 1.47,
-      "O4.5": 3.84,
-      "U4.5": 1.46
-    }
-  },
-  {
-    "match_id": "LIG-016",
-    "event_id": "746680",
-    "espn_slug": "fra.1",
-    "league": "Ligue 1",
-    "kickoff": "2026-04-19 14:45",
-    "home": {
-      "name": "Paris Saint-Germain",
-      "last5_points": 12,
-      "goals_scored_avg": 2.7,
-      "goals_conceded_avg": 0.9,
-      "rating": 2000
-    },
-    "away": {
-      "name": "Lyon",
-      "last5_points": 7,
-      "goals_scored_avg": 1.6,
-      "goals_conceded_avg": 1.4,
-      "rating": 1840
-    },
-    "odds": {
-      "1": 1.17,
-      "X": 18.68,
-      "2": 26.96,
-      "1X": 1.1,
-      "X2": 11.03,
-      "12": 1.12,
-      "O1.5": 1.13,
-      "U1.5": 16.65,
-      "O2.5": 11.98,
-      "U2.5": 1.16,
-      "O4.5": 12.13,
-      "U4.5": 1.16
+      "O2.5": 5.12,
+      "U2.5": 1.34,
+      "O4.5": 5.16,
+      "U4.5": 1.33
     }
   }
 ]

@@ -16,7 +16,7 @@ from typing import Iterable
 
 from predictor import Match, model_probabilities
 
-CONSENSUS_THRESHOLD = 0.85
+CONSENSUS_THRESHOLD = 0.90
 TARGET_ACCA = 1.5
 PREFERRED_LEGS = 3
 
@@ -24,6 +24,23 @@ MARKET_LABELS = {
     "U4.5": "Under 4.5 Goals",
     "O1.5": "Over 1.5 Goals",
 }
+
+HIGH_VARIANCE_CLUBS = frozenset({
+    "Bayern Munich", "Real Madrid", "FC Barcelona", "Barcelona",
+    "Paris Saint-Germain", "PSG",
+    "Manchester City", "Liverpool", "Arsenal", "Chelsea",
+    "Atalanta", "Bayer Leverkusen", "Borussia Dortmund", "RB Leipzig",
+    "Napoli", "Internazionale", "Inter Milan", "Inter",
+    "Aston Villa",
+})
+HIGH_VARIANCE_GS_SUM = 5.0
+U45_HIGH_VARIANCE_CAP = 0.70
+
+
+def is_high_variance_pair(match) -> bool:
+    if match.home.name in HIGH_VARIANCE_CLUBS or match.away.name in HIGH_VARIANCE_CLUBS:
+        return True
+    return (match.home.goals_scored_avg + match.away.goals_scored_avg) >= HIGH_VARIANCE_GS_SUM
 
 
 @dataclass
@@ -193,10 +210,9 @@ class MarketAgent(Agent):
         if not price:
             return self._verdict(match, 0.0, f"No {self.market} market available.")
         implied = 1 / price
-        prob = min(0.98, implied + 0.04)
+        prob = implied
         reasoning = (
-            f"Market price {price:.2f} -> implied {implied:.0%}; "
-            f"adjusted for bookmaker margin."
+            f"Market price {price:.2f} -> implied {implied:.0%} (raw, overround-inclusive)."
         )
         return self._verdict(match, prob, reasoning)
 
@@ -251,10 +267,10 @@ class OracleAgent(Agent):
             return self._verdict(match, 0.0, "Panel produced no opinion.")
         avg = sum(probs) / len(probs)
         weakest = min(probs)
-        prob = 0.7 * avg + 0.3 * weakest
+        prob = 0.5 * avg + 0.5 * weakest
         reasoning = (
             f"{len(probs)} specialists avg {avg:.0%}, weakest {weakest:.0%}. "
-            f"Consensus {prob:.0%}."
+            f"Consensus {prob:.0%} (weakest-agent veto)."
         )
         return self._verdict(match, prob, reasoning)
 
@@ -280,13 +296,18 @@ def analyse_fixtures(matches: Iterable[Match], market: str = "U4.5") -> list[Mat
         consensus = oracle.analyze(m)
         all_verdicts = verdicts + [consensus]
         probs = [v.probability for v in verdicts if v.probability > 0]
+        consensus_prob = consensus.probability
+        weakest_prob = min(probs) if probs else 0.0
+        if market == "U4.5" and is_high_variance_pair(m):
+            consensus_prob = min(consensus_prob, U45_HIGH_VARIANCE_CAP)
+            weakest_prob = min(weakest_prob, U45_HIGH_VARIANCE_CAP)
         results.append(
             MatchAnalysis(
                 match=m,
                 market=mkt_label,
                 verdicts=all_verdicts,
-                consensus_prob=consensus.probability,
-                weakest_prob=min(probs) if probs else 0.0,
+                consensus_prob=consensus_prob,
+                weakest_prob=weakest_prob,
                 market_odds=odds_val,
             )
         )
@@ -329,6 +350,7 @@ def build_market_slip(
     target: float = TARGET_ACCA,
     threshold: float = CONSENSUS_THRESHOLD,
     preferred_legs: int = PREFERRED_LEGS,
+    exclude_match_ids: Iterable[str] | None = None,
 ) -> tuple[AgentSlip, list[MatchAnalysis]]:
     """Build an accumulator for `market` that clears `target`.
 
@@ -336,16 +358,24 @@ def build_market_slip(
     combinations of that size, pick the one with the highest average panel
     consensus (tiebreak: smallest overshoot). If no combination of that
     size qualifies, expand the search outward (preferred ± 1, ± 2, ...).
+
+    No-bet semantics: if fewer than 2 fixtures clear the threshold, an empty
+    slip is returned. Skipping a day is preferable to forcing a low-quality
+    acca from the unqualified pool.
+
+    `exclude_match_ids` lets the caller drop specific fixtures from
+    consideration (used by daily.py to prevent the same fixture appearing
+    on both the U4.5 and O1.5 slips of the day).
     """
     analyses = analyse_fixtures(matches, market)
+    excluded = set(exclude_match_ids or ())
     pool = [
         a for a in analyses
         if a.market_odds is not None
+        and a.match.match_id not in excluded
         and a.consensus_prob >= threshold
         and a.weakest_prob >= threshold - 0.10
     ]
-    if len(pool) < 2:
-        pool = [a for a in analyses if a.market_odds is not None]
 
     max_n = min(len(pool), 6)
     if max_n < 2:
@@ -372,13 +402,15 @@ def build_market_slip(
 
 
 def build_under45_slip(matches, target=TARGET_ACCA, threshold=CONSENSUS_THRESHOLD,
-                       preferred_legs=PREFERRED_LEGS):
-    return build_market_slip(matches, "U4.5", target, threshold, preferred_legs)
+                       preferred_legs=PREFERRED_LEGS, exclude_match_ids=None):
+    return build_market_slip(matches, "U4.5", target, threshold, preferred_legs,
+                             exclude_match_ids)
 
 
 def build_over15_slip(matches, target=TARGET_ACCA, threshold=CONSENSUS_THRESHOLD,
-                      preferred_legs=PREFERRED_LEGS):
-    return build_market_slip(matches, "O1.5", target, threshold, preferred_legs)
+                      preferred_legs=PREFERRED_LEGS, exclude_match_ids=None):
+    return build_market_slip(matches, "O1.5", target, threshold, preferred_legs,
+                             exclude_match_ids)
 
 
 def format_slip(slip: AgentSlip, target: float = TARGET_ACCA) -> str:

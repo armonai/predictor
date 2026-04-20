@@ -32,6 +32,31 @@ HISTORY = HERE / "history"
 MARKETS = (("u45", "U4.5"), ("o15", "O1.5"))
 
 
+def _resolve_cross_market_overlap(
+    slips: dict[str, AgentSlip],
+) -> dict[str, set[str]]:
+    """Return {market_key: {match_ids_to_exclude}}.
+
+    A fixture that appears on more than one slip is kept on the market where
+    its consensus is highest for that leg, and excluded from the others.
+    """
+    leg_consensus: dict[str, dict[str, float]] = {}
+    for key, slip in slips.items():
+        for leg in slip.legs:
+            mid = leg.analysis.match.match_id
+            leg_consensus.setdefault(mid, {})[key] = leg.analysis.consensus_prob
+
+    exclude: dict[str, set[str]] = {key: set() for key in slips}
+    for mid, per_market in leg_consensus.items():
+        if len(per_market) <= 1:
+            continue
+        winner = max(per_market, key=per_market.get)
+        for key in per_market:
+            if key != winner:
+                exclude[key].add(mid)
+    return exclude
+
+
 def _migrate_legacy_history() -> None:
     """Rename any history/YYYY-MM-DD.json to YYYY-MM-DD_u45.json (one-time)."""
     if not HISTORY.exists():
@@ -136,10 +161,30 @@ def run() -> dict:
     specialists, oracle = build_panel("U4.5")  # shared panel card (market-agnostic names)
     generated_at = datetime.now().isoformat(timespec="seconds")
 
-    markets: dict[str, dict] = {}
+    raw_slips: dict[str, AgentSlip] = {}
+    raw_analyses: dict[str, list] = {}
     for key, market in MARKETS:
         slip, analyses = build_market_slip(matches, market=market, target=TARGET_ACCA)
-        markets[key] = _market_payload(slip, analyses, key)
+        raw_slips[key] = slip
+        raw_analyses[key] = analyses
+
+    exclude_per_market = _resolve_cross_market_overlap(raw_slips)
+    final_slips: dict[str, AgentSlip] = dict(raw_slips)
+    final_analyses: dict[str, list] = dict(raw_analyses)
+    for key, market in MARKETS:
+        if exclude_per_market.get(key):
+            slip, analyses = build_market_slip(
+                matches,
+                market=market,
+                target=TARGET_ACCA,
+                exclude_match_ids=exclude_per_market[key],
+            )
+            final_slips[key] = slip
+            final_analyses[key] = analyses
+
+    markets: dict[str, dict] = {}
+    for key, _ in MARKETS:
+        markets[key] = _market_payload(final_slips[key], final_analyses[key], key)
         _snapshot_history(key, markets[key], generated_at)
 
     payload = {
