@@ -24,12 +24,31 @@ TIMEOUT = 15
 MAX_PER_LEAGUE = 8
 
 LEAGUES = {
+    # Europe — top flights
     "soccer_epl": "Premier League",
+    "soccer_efl_champ": "Championship",
     "soccer_spain_la_liga": "La Liga",
     "soccer_germany_bundesliga": "Bundesliga",
     "soccer_italy_serie_a": "Serie A",
     "soccer_france_ligue_one": "Ligue 1",
+    "soccer_netherlands_eredivisie": "Eredivisie",
+    "soccer_portugal_primeira_liga": "Primeira Liga",
+    "soccer_spl": "Scottish Premiership",
+    "soccer_turkey_super_league": "Super Lig",
+    # UEFA
     "soccer_uefa_champs_league": "Champions League",
+    "soccer_uefa_europa_league": "Europa League",
+    "soccer_uefa_europa_conference_league": "Conference League",
+    # Americas
+    "soccer_usa_mls": "MLS",
+    "soccer_mexico_ligamx": "Liga MX",
+    "soccer_brazil_campeonato": "Brasileirao",
+    "soccer_argentina_primera_division": "Primera Division",
+    "soccer_conmebol_copa_libertadores": "Copa Libertadores",
+    # Asia / MENA / Oceania
+    "soccer_japan_j_league": "J1 League",
+    "soccer_saudi_arabia_pro_league": "Saudi Pro League",
+    "soccer_australia_aleague": "A-League",
 }
 
 

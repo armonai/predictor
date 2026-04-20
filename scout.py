@@ -23,13 +23,31 @@ TIMEOUT = 15
 BOOK_MARGIN = 1.06  # 6% overround to look like real bookmaker prices
 
 LEAGUES = {
+    # Europe — top flights
     "eng.1": "Premier League",
+    "eng.2": "Championship",
     "esp.1": "La Liga",
     "ger.1": "Bundesliga",
     "ita.1": "Serie A",
     "fra.1": "Ligue 1",
+    "ned.1": "Eredivisie",
+    "por.1": "Primeira Liga",
+    "sco.1": "Scottish Premiership",
+    "tur.1": "Super Lig",
+    # UEFA competitions
     "uefa.champions": "Champions League",
     "uefa.europa": "Europa League",
+    "uefa.europa.conf": "Conference League",
+    # Americas (run through Northern Hemisphere summer — fill spring/summer gaps)
+    "usa.1": "MLS",
+    "mex.1": "Liga MX",
+    "bra.1": "Brasileirao",
+    "arg.1": "Primera Division",
+    "conmebol.libertadores": "Copa Libertadores",
+    # Asia / MENA
+    "jpn.1": "J1 League",
+    "ksa.1": "Saudi Pro League",
+    "aus.1": "A-League",
 }
 
 # last5_points (0..15), goals_scored_avg, goals_conceded_avg, elo-like rating
@@ -162,6 +180,221 @@ TEAM_STATS: dict[str, tuple[int, float, float, int]] = {
     "PSV Eindhoven": (12, 2.5, 1.0, 1890),
     "Feyenoord": (11, 2.2, 1.1, 1870),
     "AZ Alkmaar": (8, 1.8, 1.3, 1780),
+    "FC Twente": (8, 1.7, 1.2, 1770),
+    "FC Utrecht": (7, 1.5, 1.4, 1720),
+    "SC Heerenveen": (6, 1.4, 1.5, 1690),
+    "Sparta Rotterdam": (6, 1.3, 1.5, 1680),
+    "Go Ahead Eagles": (5, 1.2, 1.5, 1660),
+    "NEC Nijmegen": (6, 1.3, 1.5, 1680),
+    "FC Groningen": (6, 1.4, 1.5, 1690),
+    "PEC Zwolle": (5, 1.2, 1.6, 1650),
+    # English Championship
+    "Leicester City": (10, 2.0, 1.1, 1800),
+    "Ipswich Town": (10, 1.9, 1.2, 1770),
+    "Leeds": (10, 2.0, 1.2, 1780),
+    "Southampton": (9, 1.9, 1.2, 1760),
+    "Norwich City": (8, 1.7, 1.4, 1720),
+    "West Bromwich Albion": (8, 1.5, 1.3, 1720),
+    "Coventry City": (8, 1.6, 1.3, 1720),
+    "Hull City": (8, 1.5, 1.4, 1710),
+    "Middlesbrough": (7, 1.5, 1.4, 1710),
+    "Preston North End": (7, 1.4, 1.4, 1700),
+    "Cardiff City": (7, 1.4, 1.4, 1690),
+    "Bristol City": (7, 1.4, 1.4, 1690),
+    "Swansea City": (7, 1.4, 1.5, 1680),
+    "Watford": (7, 1.4, 1.5, 1700),
+    "Millwall": (7, 1.3, 1.4, 1680),
+    "Blackburn Rovers": (7, 1.4, 1.5, 1680),
+    "Sheffield Wednesday": (6, 1.3, 1.5, 1660),
+    "Stoke City": (6, 1.3, 1.5, 1680),
+    "Queens Park Rangers": (6, 1.3, 1.5, 1660),
+    "Birmingham City": (6, 1.3, 1.5, 1660),
+    "Huddersfield Town": (5, 1.2, 1.6, 1640),
+    "Plymouth Argyle": (6, 1.3, 1.6, 1650),
+    "Rotherham United": (4, 1.1, 1.8, 1570),
+    # Scottish Premiership
+    "Celtic": (13, 2.7, 0.8, 1900),
+    "Rangers": (12, 2.4, 0.9, 1880),
+    "Aberdeen": (8, 1.7, 1.4, 1710),
+    "Heart of Midlothian": (9, 1.7, 1.3, 1720),
+    "Hibernian": (7, 1.6, 1.5, 1690),
+    "Kilmarnock": (7, 1.4, 1.5, 1680),
+    "St. Mirren": (7, 1.4, 1.4, 1680),
+    "Motherwell": (6, 1.3, 1.5, 1650),
+    "Dundee": (6, 1.3, 1.6, 1640),
+    "Ross County": (5, 1.2, 1.6, 1620),
+    "St. Johnstone": (5, 1.2, 1.6, 1620),
+    "Livingston": (4, 1.1, 1.7, 1590),
+    # Primeira Liga additions
+    "Vitoria SC": (7, 1.5, 1.4, 1730),
+    "Rio Ave FC": (6, 1.3, 1.5, 1680),
+    "Famalicao": (7, 1.4, 1.4, 1700),
+    "Casa Pia": (6, 1.3, 1.5, 1680),
+    "Boavista": (5, 1.2, 1.6, 1650),
+    "Portimonense": (4, 1.1, 1.7, 1610),
+    "Moreirense": (5, 1.2, 1.6, 1640),
+    "Gil Vicente": (5, 1.2, 1.6, 1650),
+    "Estoril Praia": (6, 1.3, 1.5, 1670),
+    # Turkish Super Lig
+    "Galatasaray": (13, 2.6, 0.9, 1890),
+    "Fenerbahce": (13, 2.5, 0.9, 1880),
+    "Besiktas": (9, 1.9, 1.2, 1810),
+    "Trabzonspor": (8, 1.8, 1.3, 1780),
+    "Istanbul Basaksehir": (8, 1.7, 1.3, 1760),
+    "Adana Demirspor": (7, 1.6, 1.4, 1720),
+    "Konyaspor": (6, 1.3, 1.5, 1680),
+    "Kayserispor": (6, 1.3, 1.5, 1670),
+    "Alanyaspor": (6, 1.4, 1.5, 1690),
+    "Antalyaspor": (6, 1.3, 1.5, 1680),
+    "Kasimpasa": (5, 1.2, 1.6, 1650),
+    "Samsunspor": (5, 1.2, 1.6, 1640),
+    # MLS
+    "Inter Miami CF": (11, 2.3, 1.1, 1830),
+    "Inter Miami": (11, 2.3, 1.1, 1830),
+    "LAFC": (11, 2.1, 1.1, 1820),
+    "Los Angeles FC": (11, 2.1, 1.1, 1820),
+    "LA Galaxy": (9, 1.9, 1.3, 1780),
+    "Seattle Sounders FC": (9, 1.8, 1.2, 1780),
+    "Columbus Crew": (10, 2.0, 1.1, 1800),
+    "Cincinnati": (10, 2.0, 1.2, 1790),
+    "FC Cincinnati": (10, 2.0, 1.2, 1790),
+    "New England Revolution": (7, 1.5, 1.4, 1710),
+    "New York City FC": (8, 1.6, 1.3, 1750),
+    "New York Red Bulls": (8, 1.6, 1.3, 1740),
+    "Philadelphia Union": (8, 1.7, 1.3, 1760),
+    "Atlanta United FC": (7, 1.6, 1.4, 1740),
+    "Orlando City SC": (8, 1.7, 1.3, 1750),
+    "Nashville SC": (7, 1.5, 1.4, 1720),
+    "Minnesota United FC": (7, 1.5, 1.4, 1710),
+    "FC Dallas": (7, 1.5, 1.4, 1710),
+    "Austin FC": (6, 1.4, 1.4, 1700),
+    "CF Montreal": (6, 1.3, 1.5, 1680),
+    "Houston Dynamo FC": (7, 1.5, 1.4, 1710),
+    "Portland Timbers": (7, 1.5, 1.4, 1710),
+    "Vancouver Whitecaps FC": (7, 1.5, 1.4, 1710),
+    "Colorado Rapids": (6, 1.3, 1.5, 1680),
+    "Real Salt Lake": (8, 1.7, 1.4, 1740),
+    "San Jose Earthquakes": (5, 1.3, 1.6, 1650),
+    "Sporting Kansas City": (6, 1.4, 1.5, 1690),
+    "St. Louis City SC": (7, 1.5, 1.4, 1720),
+    "Chicago Fire FC": (6, 1.4, 1.5, 1690),
+    "D.C. United": (6, 1.3, 1.5, 1680),
+    "Toronto FC": (6, 1.3, 1.5, 1680),
+    "Charlotte FC": (6, 1.4, 1.5, 1690),
+    # Liga MX
+    "Club America": (12, 2.3, 1.0, 1840),
+    "Club Am\u00e9rica": (12, 2.3, 1.0, 1840),
+    "Tigres UANL": (10, 1.9, 1.0, 1800),
+    "C.F. Monterrey": (10, 2.0, 1.1, 1800),
+    "Monterrey": (10, 2.0, 1.1, 1800),
+    "Cruz Azul": (9, 1.8, 1.2, 1760),
+    "C.D. Guadalajara": (8, 1.7, 1.3, 1750),
+    "Guadalajara Chivas": (8, 1.7, 1.3, 1750),
+    "Pumas UNAM": (8, 1.6, 1.3, 1730),
+    "Club Leon": (7, 1.6, 1.4, 1710),
+    "Club Le\u00f3n": (7, 1.6, 1.4, 1710),
+    "Toluca": (8, 1.7, 1.3, 1730),
+    "Deportivo Toluca": (8, 1.7, 1.3, 1730),
+    "Santos Laguna": (6, 1.4, 1.5, 1690),
+    "Atlas": (6, 1.4, 1.5, 1690),
+    "Pachuca": (9, 1.8, 1.2, 1760),
+    "Tijuana": (5, 1.3, 1.5, 1660),
+    "Puebla": (5, 1.2, 1.5, 1650),
+    "Necaxa": (5, 1.2, 1.5, 1650),
+    "Queretaro FC": (4, 1.1, 1.7, 1600),
+    "Mazatlan FC": (4, 1.1, 1.7, 1600),
+    "Juarez": (5, 1.2, 1.6, 1650),
+    "Atletico San Luis": (6, 1.3, 1.5, 1680),
+    # Brasileirao
+    "Flamengo": (12, 2.2, 0.9, 1870),
+    "Palmeiras": (12, 2.1, 0.9, 1870),
+    "Atletico Mineiro": (10, 1.9, 1.1, 1810),
+    "Atl\u00e9tico Mineiro": (10, 1.9, 1.1, 1810),
+    "Botafogo": (11, 2.0, 1.0, 1830),
+    "Fluminense": (10, 1.8, 1.1, 1790),
+    "Corinthians": (8, 1.6, 1.3, 1740),
+    "Sao Paulo": (9, 1.7, 1.2, 1770),
+    "S\u00e3o Paulo": (9, 1.7, 1.2, 1770),
+    "Internacional": (9, 1.8, 1.2, 1780),
+    "Gremio": (9, 1.8, 1.3, 1770),
+    "Gr\u00eamio": (9, 1.8, 1.3, 1770),
+    "Cruzeiro": (8, 1.6, 1.3, 1750),
+    "Vasco da Gama": (7, 1.5, 1.4, 1720),
+    "Bahia": (7, 1.5, 1.4, 1720),
+    "Bragantino": (7, 1.6, 1.4, 1720),
+    "Red Bull Bragantino": (7, 1.6, 1.4, 1720),
+    "Athletico Paranaense": (7, 1.5, 1.4, 1720),
+    "Fortaleza": (8, 1.6, 1.3, 1740),
+    "Cuiaba": (5, 1.2, 1.5, 1650),
+    "Cuiab\u00e1": (5, 1.2, 1.5, 1650),
+    "Criciuma": (5, 1.2, 1.6, 1640),
+    "Juventude": (5, 1.2, 1.6, 1640),
+    "Atletico Goianiense": (4, 1.1, 1.7, 1610),
+    "Vitoria": (5, 1.2, 1.6, 1650),
+    # Argentine Primera
+    "River Plate": (12, 2.1, 0.9, 1830),
+    "Boca Juniors": (10, 1.9, 1.1, 1810),
+    "Racing Club": (9, 1.8, 1.2, 1770),
+    "Estudiantes": (9, 1.7, 1.2, 1750),
+    "San Lorenzo": (8, 1.6, 1.3, 1720),
+    "Independiente": (7, 1.5, 1.3, 1720),
+    "Velez Sarsfield": (7, 1.5, 1.4, 1710),
+    "V\u00e9lez S\u00e1rsfield": (7, 1.5, 1.4, 1710),
+    "Talleres": (9, 1.8, 1.2, 1770),
+    "Rosario Central": (8, 1.6, 1.3, 1730),
+    "Newell's Old Boys": (7, 1.5, 1.4, 1710),
+    "Argentinos Juniors": (8, 1.6, 1.3, 1730),
+    "Huracan": (6, 1.4, 1.5, 1680),
+    "Hurac\u00e1n": (6, 1.4, 1.5, 1680),
+    "Defensa y Justicia": (7, 1.5, 1.4, 1710),
+    "Godoy Cruz": (6, 1.4, 1.5, 1680),
+    "Lanus": (7, 1.5, 1.4, 1710),
+    "Banfield": (6, 1.3, 1.5, 1680),
+    "Platense": (5, 1.2, 1.5, 1650),
+    "Instituto": (5, 1.2, 1.5, 1650),
+    # J-League
+    "Vissel Kobe": (11, 2.1, 1.0, 1800),
+    "Yokohama F. Marinos": (10, 2.0, 1.1, 1780),
+    "Kawasaki Frontale": (9, 1.9, 1.2, 1760),
+    "Urawa Red Diamonds": (9, 1.8, 1.2, 1750),
+    "Kashima Antlers": (9, 1.8, 1.2, 1750),
+    "FC Tokyo": (8, 1.7, 1.3, 1730),
+    "Cerezo Osaka": (8, 1.6, 1.3, 1720),
+    "Gamba Osaka": (8, 1.6, 1.3, 1720),
+    "Nagoya Grampus": (8, 1.6, 1.3, 1720),
+    "Sanfrecce Hiroshima": (9, 1.8, 1.2, 1750),
+    "Albirex Niigata": (6, 1.4, 1.5, 1680),
+    "Kyoto Sanga FC": (6, 1.4, 1.5, 1680),
+    "Avispa Fukuoka": (6, 1.3, 1.5, 1670),
+    "Shonan Bellmare": (6, 1.3, 1.5, 1670),
+    "Consadole Sapporo": (6, 1.3, 1.5, 1670),
+    "Jubilo Iwata": (5, 1.2, 1.6, 1640),
+    "Machida Zelvia": (8, 1.6, 1.3, 1720),
+    "Tokyo Verdy": (6, 1.3, 1.5, 1670),
+    # Saudi Pro League
+    "Al Hilal": (13, 2.7, 0.8, 1900),
+    "Al Nassr": (12, 2.5, 1.0, 1870),
+    "Al Ittihad": (10, 2.0, 1.1, 1800),
+    "Al Ahli": (10, 2.0, 1.1, 1800),
+    "Al Shabab": (8, 1.7, 1.3, 1740),
+    "Al Ettifaq": (8, 1.7, 1.3, 1730),
+    "Al Taawoun": (7, 1.5, 1.4, 1710),
+    "Al Fateh": (6, 1.3, 1.5, 1680),
+    "Al Raed": (6, 1.3, 1.5, 1670),
+    "Abha": (5, 1.2, 1.6, 1640),
+    # A-League
+    "Melbourne City FC": (10, 1.9, 1.1, 1780),
+    "Central Coast Mariners": (10, 2.0, 1.1, 1780),
+    "Sydney FC": (9, 1.8, 1.2, 1760),
+    "Melbourne Victory": (8, 1.7, 1.3, 1740),
+    "Adelaide United": (8, 1.7, 1.3, 1740),
+    "Western Sydney Wanderers": (7, 1.5, 1.4, 1710),
+    "Brisbane Roar": (6, 1.4, 1.5, 1680),
+    "Wellington Phoenix": (7, 1.5, 1.4, 1710),
+    "Western United": (6, 1.3, 1.5, 1680),
+    "Macarthur FC": (6, 1.4, 1.5, 1680),
+    "Perth Glory": (5, 1.2, 1.6, 1640),
+    "Newcastle Jets": (5, 1.2, 1.6, 1640),
 }
 
 DEFAULT_STATS = (7, 1.4, 1.4, 1780)
@@ -204,8 +437,24 @@ def _parse_fixture(event: dict) -> tuple[str, str, str, str, datetime] | None:
         return None
 
 
-def _team_form(name: str) -> TeamForm:
-    stats = TEAM_STATS.get(name, DEFAULT_STATS)
+def _team_form(name: str, market_prob: float | None = None, is_home: bool = True) -> TeamForm:
+    """Return team form. If stats are unknown and an ESPN-implied win probability
+    is supplied, derive form from the market (like fetcher.py does) instead of
+    falling back to flat defaults.
+    """
+    stats = TEAM_STATS.get(name)
+    if stats is None and market_prob is not None and 0.05 < market_prob < 0.95:
+        # Market-calibrated derivation for clubs missing from TEAM_STATS.
+        gs_base = 1.0 + market_prob * (2.4 if is_home else 2.0)
+        gc_base = max(0.4, 2.4 - market_prob * (1.9 if is_home else 1.7))
+        stats = (
+            int(round(min(15, max(0, market_prob * 18)))),
+            round(gs_base, 2),
+            round(gc_base, 2),
+            int(1500 + (market_prob - 0.4) * 1200),
+        )
+    if stats is None:
+        stats = DEFAULT_STATS
     return TeamForm(
         name=name,
         last5_points=stats[0],
@@ -215,15 +464,74 @@ def _team_form(name: str) -> TeamForm:
     )
 
 
+def _american_to_decimal(s) -> float | None:
+    try:
+        v = int(str(s).replace("+", ""))
+    except (TypeError, ValueError):
+        return None
+    if v == 0:
+        return None
+    return round((v / 100.0) + 1.0, 2) if v > 0 else round((100.0 / abs(v)) + 1.0, 2)
+
+
+def _extract_espn_odds(event: dict) -> dict[str, float]:
+    """Pull DraftKings h2h + O/U line from ESPN's odds block (when present).
+
+    Returns a dict of decimal odds compatible with our match.odds schema:
+        {'1': x, 'X': x, '2': x, 'O2.5': x, 'U2.5': x} — any subset.
+    """
+    out: dict[str, float] = {}
+    try:
+        blocks = event["competitions"][0].get("odds") or []
+    except (KeyError, IndexError, TypeError):
+        return out
+    for block in blocks:
+        if not isinstance(block, dict):
+            continue
+        ml = block.get("moneyline") or {}
+        for key, side in (("1", "home"), ("2", "away"), ("X", "draw")):
+            leg = ml.get(side) or {}
+            close = leg.get("close") or leg.get("open") or {}
+            dec = _american_to_decimal(close.get("odds"))
+            if dec:
+                out.setdefault(key, dec)
+        total = block.get("total") or {}
+        line = block.get("overUnder")
+        if line is not None:
+            over_leg = (total.get("over") or {}).get("close") or (total.get("over") or {}).get("open") or {}
+            under_leg = (total.get("under") or {}).get("close") or (total.get("under") or {}).get("open") or {}
+            ok = _american_to_decimal(over_leg.get("odds"))
+            uk = _american_to_decimal(under_leg.get("odds"))
+            try:
+                line_f = float(line)
+                if ok:
+                    out.setdefault(f"O{line_f}", ok)
+                if uk:
+                    out.setdefault(f"U{line_f}", uk)
+            except (TypeError, ValueError):
+                pass
+        if out:
+            break  # first provider wins (ESPN orders by priority)
+    return out
+
+
 def _fair_odds(prob: float) -> float | None:
     if prob <= 0.001:
         return None
     return round(BOOK_MARGIN / prob, 2)
 
 
-def _build_match(home: str, away: str, kickoff: str, league: str, idx: int, event_id: str = "", slug: str = "") -> dict:
-    home_form = _team_form(home)
-    away_form = _team_form(away)
+def _build_match(home: str, away: str, kickoff: str, league: str, idx: int, event_id: str = "", slug: str = "", espn_odds: dict | None = None) -> dict:
+    espn_odds = espn_odds or {}
+    # Derive market-implied win probs for form calibration when stats are unknown.
+    home_prob = away_prob = None
+    if all(k in espn_odds for k in ("1", "X", "2")):
+        p1, pX, p2 = 1 / espn_odds["1"], 1 / espn_odds["X"], 1 / espn_odds["2"]
+        norm = p1 + pX + p2
+        home_prob, away_prob = p1 / norm, p2 / norm
+
+    home_form = _team_form(home, home_prob, is_home=True)
+    away_form = _team_form(away, away_prob, is_home=False)
     match = Match(
         match_id=f"{league[:3].upper()}-{idx:03d}",
         league=league,
@@ -239,6 +547,9 @@ def _build_match(home: str, away: str, kickoff: str, league: str, idx: int, even
         val = _fair_odds(probs.get(key, 0))
         if val is not None:
             odds[key] = val
+    # Real bookmaker prices override synthesised ones for keys ESPN exposes.
+    for k, v in espn_odds.items():
+        odds[k] = v
 
     return {
         "match_id": match.match_id,
@@ -310,6 +621,7 @@ def scout() -> list[dict]:
                     home, away, kickoff, league, idx,
                     event_id=str(event.get("id", "")),
                     slug=slug,
+                    espn_odds=_extract_espn_odds(event),
                 ))
                 idx += 1
                 added += 1

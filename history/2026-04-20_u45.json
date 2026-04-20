@@ -1,0 +1,165 @@
+{
+  "date": "2026-04-20",
+  "market": "u45",
+  "generated_at": "2026-04-20T18:34:47",
+  "total_odds": 1.829,
+  "avg_confidence": 85.4,
+  "legs": [
+    {
+      "fixture": "Gimnasia (Mendoza) vs Lan\u00fas",
+      "league": "Primera Division",
+      "kickoff": "2026-04-20 20:45",
+      "event_id": "762992",
+      "espn_slug": "arg.1",
+      "market": "Under 4.5 Goals",
+      "odds": 1.19,
+      "consensus": 86.9,
+      "weakest": 84.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 89.4,
+          "reasoning": "Gimnasia (Mendoza) concede 1.9/g, Lan\u00fas concede 1.7/g (combined 1.80). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 89.1,
+          "reasoning": "Poisson xG 8.31+7.37=15.68. Simulation says 89% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.5 gpg, form gap 2 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 84.0,
+          "reasoning": "Market price 1.19 -> implied 84% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 94.0,
+          "reasoning": "Rating gap 125, total scoring 3.5 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 86.9,
+          "reasoning": "5 specialists avg 90%, weakest 84%. Consensus 87% (weakest-agent veto)."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "San Lorenzo vs V\u00e9lez Sarsfield",
+      "league": "Primera Division",
+      "kickoff": "2026-04-20 18:30",
+      "event_id": "762997",
+      "espn_slug": "arg.1",
+      "market": "Under 4.5 Goals",
+      "odds": 1.22,
+      "consensus": 85.6,
+      "weakest": 82.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 91.1,
+          "reasoning": "San Lorenzo concede 1.3/g, V\u00e9lez Sarsfield concede 1.8/g (combined 1.55). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 86.9,
+          "reasoning": "Poisson xG 9.31+5.18=14.50. Simulation says 87% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.3 gpg, form gap 2 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 82.0,
+          "reasoning": "Market price 1.22 -> implied 82% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 94.0,
+          "reasoning": "Rating gap 279, total scoring 3.3 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 85.6,
+          "reasoning": "5 specialists avg 89%, weakest 82%. Consensus 86% (weakest-agent veto)."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Tigre vs Hurac\u00e1n",
+      "league": "Primera Division",
+      "kickoff": "2026-04-20 20:45",
+      "event_id": "762985",
+      "espn_slug": "arg.1",
+      "market": "Under 4.5 Goals",
+      "odds": 1.26,
+      "consensus": 83.7,
+      "weakest": 79.4,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 90.9,
+          "reasoning": "Tigre concede 1.7/g, Hurac\u00e1n concede 1.5/g (combined 1.58). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 83.9,
+          "reasoning": "Poisson xG 8.19+6.30=14.49. Simulation says 84% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.3 gpg, form gap 1 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 79.4,
+          "reasoning": "Market price 1.26 -> implied 79% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 94.0,
+          "reasoning": "Rating gap 196, total scoring 3.3 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 83.7,
+          "reasoning": "5 specialists avg 88%, weakest 79%. Consensus 84% (weakest-agent veto)."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    }
+  ],
+  "slip_result": "pending",
+  "profit": 0.0,
+  "payout": 0.0
+}
