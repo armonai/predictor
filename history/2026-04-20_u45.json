@@ -53,8 +53,11 @@
           "reasoning": "5 specialists avg 90%, weakest 84%. Consensus 87% (weakest-agent veto)."
         }
       ],
-      "result": "pending",
-      "score": "0-0"
+      "result": "won",
+      "score": "1-0",
+      "final_home": 1,
+      "final_away": 0,
+      "total_goals": 1
     },
     {
       "fixture": "San Lorenzo vs V\u00e9lez Sarsfield",
@@ -104,8 +107,11 @@
           "reasoning": "5 specialists avg 89%, weakest 82%. Consensus 86% (weakest-agent veto)."
         }
       ],
-      "result": "pending",
-      "score": "0-0"
+      "result": "won",
+      "score": "0-0",
+      "final_home": 0,
+      "final_away": 0,
+      "total_goals": 0
     },
     {
       "fixture": "Tigre vs Hurac\u00e1n",
@@ -155,11 +161,14 @@
           "reasoning": "5 specialists avg 88%, weakest 79%. Consensus 84% (weakest-agent veto)."
         }
       ],
-      "result": "pending",
-      "score": "0-0"
+      "result": "won",
+      "score": "1-1",
+      "final_home": 1,
+      "final_away": 1,
+      "total_goals": 2
     }
   ],
-  "slip_result": "pending",
-  "profit": 0.0,
-  "payout": 0.0
+  "slip_result": "won",
+  "profit": 8.29,
+  "payout": 18.29
 }

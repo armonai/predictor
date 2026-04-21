@@ -16,7 +16,8 @@ from typing import Iterable
 
 from predictor import Match, model_probabilities
 
-CONSENSUS_THRESHOLD = 0.82
+CONSENSUS_THRESHOLD = 0.82  # default / U4.5
+CONSENSUS_THRESHOLDS = {"U4.5": 0.82, "O1.5": 0.78}
 TARGET_ACCA = 1.5
 PREFERRED_LEGS = 3
 
@@ -348,7 +349,7 @@ def build_market_slip(
     matches: Iterable[Match],
     market: str,
     target: float = TARGET_ACCA,
-    threshold: float = CONSENSUS_THRESHOLD,
+    threshold: float | None = None,
     preferred_legs: int = PREFERRED_LEGS,
     exclude_match_ids: Iterable[str] | None = None,
 ) -> tuple[AgentSlip, list[MatchAnalysis]]:
@@ -367,6 +368,8 @@ def build_market_slip(
     consideration (used by daily.py to prevent the same fixture appearing
     on both the U4.5 and O1.5 slips of the day).
     """
+    if threshold is None:
+        threshold = CONSENSUS_THRESHOLDS.get(market, CONSENSUS_THRESHOLD)
     analyses = analyse_fixtures(matches, market)
     excluded = set(exclude_match_ids or ())
     pool = [

@@ -1,0 +1,165 @@
+{
+  "date": "2026-04-21",
+  "market": "u45",
+  "generated_at": "2026-04-21T05:56:25",
+  "total_odds": 1.547,
+  "avg_confidence": 88.5,
+  "legs": [
+    {
+      "fixture": "Coventry City vs Portsmouth",
+      "league": "Championship",
+      "kickoff": "2026-04-21 14:45",
+      "event_id": "745117",
+      "espn_slug": "eng.2",
+      "market": "Under 4.5 Goals",
+      "odds": 1.16,
+      "consensus": 88.7,
+      "weakest": 86.2,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 90.2,
+          "reasoning": "Coventry City concede 1.3/g, Portsmouth concede 2.1/g (combined 1.69). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 91.7,
+          "reasoning": "Poisson xG 10.57+4.34=14.91. Simulation says 92% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 96.0,
+          "reasoning": "Combined scoring 3.0 gpg, form gap 5 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 86.2,
+          "reasoning": "Market price 1.16 -> implied 86% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 92.0,
+          "reasoning": "Rating gap 472, total scoring 3.0 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 88.7,
+          "reasoning": "5 specialists avg 91%, weakest 86%. Consensus 89% (weakest-agent veto)."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Norwich City vs Derby County",
+      "league": "Championship",
+      "kickoff": "2026-04-21 14:45",
+      "event_id": "745121",
+      "espn_slug": "eng.2",
+      "market": "Under 4.5 Goals",
+      "odds": 1.16,
+      "consensus": 88.5,
+      "weakest": 86.2,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 90.3,
+          "reasoning": "Norwich City concede 1.4/g, Derby County concede 1.9/g (combined 1.67). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 91.5,
+          "reasoning": "Poisson xG 10.28+5.04=15.32. Simulation says 91% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.2 gpg, form gap 3 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 86.2,
+          "reasoning": "Market price 1.16 -> implied 86% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 94.0,
+          "reasoning": "Rating gap 384, total scoring 3.2 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 88.5,
+          "reasoning": "5 specialists avg 91%, weakest 86%. Consensus 89% (weakest-agent veto)."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Oxford United vs Wrexham",
+      "league": "Championship",
+      "kickoff": "2026-04-21 14:45",
+      "event_id": "745122",
+      "espn_slug": "eng.2",
+      "market": "Under 4.5 Goals",
+      "odds": 1.15,
+      "consensus": 88.4,
+      "weakest": 87.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 89.7,
+          "reasoning": "Oxford United concede 1.7/g, Wrexham concede 1.9/g (combined 1.76). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 92.2,
+          "reasoning": "Poisson xG 9.88+6.22=16.11. Simulation says 92% of games end under 4.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.6 gpg, form gap 1 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 87.0,
+          "reasoning": "Market price 1.15 -> implied 87% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 88.0,
+          "reasoning": "Rating gap 86, total scoring 3.6 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 88.4,
+          "reasoning": "5 specialists avg 90%, weakest 87%. Consensus 88% (weakest-agent veto)."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    }
+  ],
+  "slip_result": "pending",
+  "profit": 0.0,
+  "payout": 0.0
+}

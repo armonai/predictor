@@ -1,107 +1,599 @@
 [
   {
-    "match_id": "PRI-001",
-    "event_id": "762997",
-    "espn_slug": "arg.1",
-    "league": "Primera Division",
-    "kickoff": "2026-04-20 18:30",
+    "match_id": "PRE-001",
+    "event_id": "740928",
+    "espn_slug": "eng.1",
+    "league": "Premier League",
+    "kickoff": "2026-04-21 15:00",
     "home": {
-      "name": "San Lorenzo",
+      "name": "Brighton & Hove Albion",
+      "last5_points": 8,
+      "goals_scored_avg": 1.7,
+      "goals_conceded_avg": 1.4,
+      "rating": 1870
+    },
+    "away": {
+      "name": "Chelsea",
+      "last5_points": 10,
+      "goals_scored_avg": 1.9,
+      "goals_conceded_avg": 1.1,
+      "rating": 1950
+    },
+    "odds": {
+      "1": 2.5,
+      "X": 3.75,
+      "2": 2.65,
+      "1X": 3.12,
+      "X2": 1.18,
+      "12": 1.39,
+      "O1.5": 1.19,
+      "U1.5": 9.49,
+      "O2.5": 1.65,
+      "U2.5": 2.25,
+      "O4.5": 4.36,
+      "U4.5": 1.4
+    }
+  },
+  {
+    "match_id": "CHA-002",
+    "event_id": "745117",
+    "espn_slug": "eng.2",
+    "league": "Championship",
+    "kickoff": "2026-04-21 14:45",
+    "home": {
+      "name": "Coventry City",
       "last5_points": 8,
       "goals_scored_avg": 1.6,
       "goals_conceded_avg": 1.3,
       "rating": 1720
     },
     "away": {
-      "name": "V\u00e9lez Sarsfield",
-      "last5_points": 6,
+      "name": "Portsmouth",
+      "last5_points": 3,
+      "goals_scored_avg": 1.38,
+      "goals_conceded_avg": 2.08,
+      "rating": 1248
+    },
+    "odds": {
+      "1": 1.67,
+      "X": 4.0,
+      "2": 5.0,
+      "1X": 1.1,
+      "X2": 10.83,
+      "12": 1.12,
+      "O1.5": 1.29,
+      "U1.5": 5.87,
+      "O2.5": 1.77,
+      "U2.5": 2.05,
+      "O4.5": 12.83,
+      "U4.5": 1.16
+    }
+  },
+  {
+    "match_id": "CHA-003",
+    "event_id": "745125",
+    "espn_slug": "eng.2",
+    "league": "Championship",
+    "kickoff": "2026-04-21 14:45",
+    "home": {
+      "name": "Leicester City",
+      "last5_points": 10,
+      "goals_scored_avg": 2.0,
+      "goals_conceded_avg": 1.1,
+      "rating": 1800
+    },
+    "away": {
+      "name": "Hull City",
+      "last5_points": 8,
+      "goals_scored_avg": 1.5,
+      "goals_conceded_avg": 1.4,
+      "rating": 1710
+    },
+    "odds": {
+      "1": 1.95,
+      "X": 3.85,
+      "2": 3.6,
+      "1X": 1.11,
+      "X2": 5.29,
+      "12": 1.26,
+      "O1.5": 1.21,
+      "U1.5": 8.77,
+      "O2.5": 1.77,
+      "U2.5": 2.05,
+      "O4.5": 5.26,
+      "U4.5": 1.33
+    }
+  },
+  {
+    "match_id": "CHA-004",
+    "event_id": "745121",
+    "espn_slug": "eng.2",
+    "league": "Championship",
+    "kickoff": "2026-04-21 14:45",
+    "home": {
+      "name": "Norwich City",
+      "last5_points": 8,
       "goals_scored_avg": 1.7,
-      "goals_conceded_avg": 1.8,
-      "rating": 1441
+      "goals_conceded_avg": 1.4,
+      "rating": 1720
     },
-    "odds": {
-      "1": 3.0,
-      "X": 2.85,
-      "2": 2.7,
-      "1X": 1.12,
-      "X2": 5.06,
-      "12": 1.25,
-      "O1.5": 1.65,
-      "U1.5": 2.15,
-      "O2.5": 8.03,
-      "U2.5": 1.22,
-      "O4.5": 8.1,
-      "U4.5": 1.22
-    }
-  },
-  {
-    "match_id": "PRI-002",
-    "event_id": "762992",
-    "espn_slug": "arg.1",
-    "league": "Primera Division",
-    "kickoff": "2026-04-20 20:45",
-    "home": {
-      "name": "Gimnasia (Mendoza)",
+    "away": {
+      "name": "Derby County",
       "last5_points": 5,
-      "goals_scored_avg": 1.68,
-      "goals_conceded_avg": 1.86,
-      "rating": 1358
-    },
-    "away": {
-      "name": "Lan\u00fas",
-      "last5_points": 7,
-      "goals_scored_avg": 1.77,
-      "goals_conceded_avg": 1.74,
-      "rating": 1483
+      "goals_scored_avg": 1.53,
+      "goals_conceded_avg": 1.95,
+      "rating": 1336
     },
     "odds": {
-      "1": 3.35,
-      "X": 2.85,
-      "2": 2.45,
-      "1X": 3.77,
-      "X2": 1.14,
-      "12": 1.34,
-      "O1.5": 1.65,
-      "U1.5": 2.15,
-      "O2.5": 9.65,
-      "U2.5": 1.19,
-      "O4.5": 9.7,
-      "U4.5": 1.19
+      "1": 2.0,
+      "X": 3.65,
+      "2": 3.6,
+      "1X": 1.12,
+      "X2": 6.89,
+      "12": 1.18,
+      "O1.5": 1.25,
+      "U1.5": 7.11,
+      "O2.5": 1.83,
+      "U2.5": 1.95,
+      "O4.5": 12.44,
+      "U4.5": 1.16
     }
   },
   {
-    "match_id": "PRI-003",
-    "event_id": "762985",
-    "espn_slug": "arg.1",
-    "league": "Primera Division",
-    "kickoff": "2026-04-20 20:45",
+    "match_id": "CHA-005",
+    "event_id": "745122",
+    "espn_slug": "eng.2",
+    "league": "Championship",
+    "kickoff": "2026-04-21 14:45",
     "home": {
-      "name": "Tigre",
+      "name": "Oxford United",
       "last5_points": 7,
-      "goals_scored_avg": 1.93,
+      "goals_scored_avg": 1.94,
       "goals_conceded_avg": 1.66,
-      "rating": 1484
+      "rating": 1488
     },
     "away": {
-      "name": "Hurac\u00e1n",
+      "name": "Wrexham",
       "last5_points": 6,
+      "goals_scored_avg": 1.64,
+      "goals_conceded_avg": 1.86,
+      "rating": 1402
+    },
+    "odds": {
+      "1": 2.45,
+      "X": 3.3,
+      "2": 3.0,
+      "1X": 1.17,
+      "X2": 3.67,
+      "12": 1.31,
+      "O1.5": 1.2,
+      "U1.5": 9.34,
+      "O2.5": 2.1,
+      "U2.5": 1.69,
+      "O4.5": 13.56,
+      "U4.5": 1.15
+    }
+  },
+  {
+    "match_id": "CHA-006",
+    "event_id": "745123",
+    "espn_slug": "eng.2",
+    "league": "Championship",
+    "kickoff": "2026-04-21 14:45",
+    "home": {
+      "name": "Queens Park Rangers",
+      "last5_points": 6,
+      "goals_scored_avg": 1.3,
+      "goals_conceded_avg": 1.5,
+      "rating": 1660
+    },
+    "away": {
+      "name": "Swansea City",
+      "last5_points": 7,
       "goals_scored_avg": 1.4,
       "goals_conceded_avg": 1.5,
       "rating": 1680
     },
     "odds": {
+      "1": 2.25,
+      "X": 3.4,
+      "2": 3.2,
+      "1X": 1.86,
+      "X2": 1.62,
+      "12": 1.37,
+      "O1.5": 1.36,
+      "U1.5": 4.76,
+      "O2.5": 1.95,
+      "U2.5": 1.83,
+      "O4.5": 3.89,
+      "U4.5": 1.46
+    }
+  },
+  {
+    "match_id": "CHA-007",
+    "event_id": "745118",
+    "espn_slug": "eng.2",
+    "league": "Championship",
+    "kickoff": "2026-04-21 14:45",
+    "home": {
+      "name": "Southampton",
+      "last5_points": 9,
+      "goals_scored_avg": 1.9,
+      "goals_conceded_avg": 1.2,
+      "rating": 1760
+    },
+    "away": {
+      "name": "Bristol City",
+      "last5_points": 7,
+      "goals_scored_avg": 1.4,
+      "goals_conceded_avg": 1.4,
+      "rating": 1690
+    },
+    "odds": {
+      "1": 1.4,
+      "X": 4.9,
+      "2": 8.0,
+      "1X": 1.1,
+      "X2": 4.99,
+      "12": 1.28,
+      "O1.5": 1.23,
+      "U1.5": 7.5,
+      "O2.5": 1.69,
+      "U2.5": 2.15,
+      "O4.5": 4.78,
+      "U4.5": 1.36
+    }
+  },
+  {
+    "match_id": "CHA-008",
+    "event_id": "745119",
+    "espn_slug": "eng.2",
+    "league": "Championship",
+    "kickoff": "2026-04-21 14:45",
+    "home": {
+      "name": "Stoke City",
+      "last5_points": 6,
+      "goals_scored_avg": 1.3,
+      "goals_conceded_avg": 1.5,
+      "rating": 1680
+    },
+    "away": {
+      "name": "Millwall",
+      "last5_points": 7,
+      "goals_scored_avg": 1.3,
+      "goals_conceded_avg": 1.4,
+      "rating": 1680
+    },
+    "odds": {
+      "1": 3.7,
+      "X": 3.8,
+      "2": 1.95,
+      "1X": 1.83,
+      "X2": 1.66,
+      "12": 1.35,
+      "O1.5": 1.39,
+      "U1.5": 4.42,
+      "O2.5": 1.67,
+      "U2.5": 2.2,
+      "O4.5": 3.32,
+      "U4.5": 1.56
+    }
+  },
+  {
+    "match_id": "CHA-009",
+    "event_id": "745120",
+    "espn_slug": "eng.2",
+    "league": "Championship",
+    "kickoff": "2026-04-21 14:45",
+    "home": {
+      "name": "West Bromwich Albion",
+      "last5_points": 8,
+      "goals_scored_avg": 1.5,
+      "goals_conceded_avg": 1.3,
+      "rating": 1720
+    },
+    "away": {
+      "name": "Watford",
+      "last5_points": 7,
+      "goals_scored_avg": 1.4,
+      "goals_conceded_avg": 1.5,
+      "rating": 1700
+    },
+    "odds": {
+      "1": 1.77,
+      "X": 3.7,
+      "2": 4.7,
+      "1X": 1.2,
+      "X2": 3.24,
+      "12": 1.34,
+      "O1.5": 1.31,
+      "U1.5": 5.53,
+      "O2.5": 1.95,
+      "U2.5": 1.83,
+      "O4.5": 4.18,
+      "U4.5": 1.42
+    }
+  },
+  {
+    "match_id": "LA -010",
+    "event_id": "748469",
+    "espn_slug": "esp.1",
+    "league": "La Liga",
+    "kickoff": "2026-04-21 13:00",
+    "home": {
+      "name": "Athletic Club",
+      "last5_points": 9,
+      "goals_scored_avg": 1.8,
+      "goals_conceded_avg": 1.2,
+      "rating": 1880
+    },
+    "away": {
+      "name": "Osasuna",
+      "last5_points": 6,
+      "goals_scored_avg": 1.3,
+      "goals_conceded_avg": 1.4,
+      "rating": 1720
+    },
+    "odds": {
+      "1": 1.83,
+      "X": 3.55,
+      "2": 4.6,
+      "1X": 1.1,
+      "X2": 5.79,
+      "12": 1.25,
+      "O1.5": 1.27,
+      "U1.5": 6.43,
+      "O2.5": 1.95,
+      "U2.5": 1.83,
+      "O4.5": 4.78,
+      "U4.5": 1.36
+    }
+  },
+  {
+    "match_id": "LA -011",
+    "event_id": "748468",
+    "espn_slug": "esp.1",
+    "league": "La Liga",
+    "kickoff": "2026-04-21 13:00",
+    "home": {
+      "name": "Mallorca",
+      "last5_points": 5,
+      "goals_scored_avg": 1.2,
+      "goals_conceded_avg": 1.4,
+      "rating": 1700
+    },
+    "away": {
+      "name": "Valencia",
+      "last5_points": 7,
+      "goals_scored_avg": 1.4,
+      "goals_conceded_avg": 1.4,
+      "rating": 1780
+    },
+    "odds": {
+      "1": 2.55,
+      "X": 3.15,
+      "2": 2.95,
+      "1X": 2.23,
+      "X2": 1.43,
+      "12": 1.35,
+      "O1.5": 1.39,
+      "U1.5": 4.42,
+      "O2.5": 2.1,
+      "U2.5": 1.71,
+      "O4.5": 3.17,
+      "U4.5": 1.59
+    }
+  },
+  {
+    "match_id": "LA -012",
+    "event_id": "748467",
+    "espn_slug": "esp.1",
+    "league": "La Liga",
+    "kickoff": "2026-04-21 15:30",
+    "home": {
+      "name": "Girona",
+      "last5_points": 7,
+      "goals_scored_avg": 1.94,
+      "goals_conceded_avg": 1.66,
+      "rating": 1490
+    },
+    "away": {
+      "name": "Real Betis",
+      "last5_points": 7,
+      "goals_scored_avg": 1.5,
+      "goals_conceded_avg": 1.4,
+      "rating": 1820
+    },
+    "odds": {
       "1": 2.45,
-      "X": 2.75,
-      "2": 3.55,
-      "1X": 1.16,
-      "X2": 3.2,
-      "12": 1.41,
-      "O1.5": 1.67,
-      "U1.5": 2.15,
-      "O2.5": 6.52,
-      "U2.5": 1.27,
-      "O4.5": 6.57,
-      "U4.5": 1.26
+      "X": 3.4,
+      "2": 2.95,
+      "1X": 1.58,
+      "X2": 1.82,
+      "12": 1.42,
+      "O1.5": 1.21,
+      "U1.5": 8.37,
+      "O2.5": 1.83,
+      "U2.5": 1.95,
+      "O4.5": 6.46,
+      "U4.5": 1.27
+    }
+  },
+  {
+    "match_id": "LA -013",
+    "event_id": "748471",
+    "espn_slug": "esp.1",
+    "league": "La Liga",
+    "kickoff": "2026-04-21 15:30",
+    "home": {
+      "name": "Real Madrid",
+      "last5_points": 12,
+      "goals_scored_avg": 2.4,
+      "goals_conceded_avg": 0.9,
+      "rating": 2030
+    },
+    "away": {
+      "name": "Alav\u00e9s",
+      "last5_points": 2,
+      "goals_scored_avg": 1.17,
+      "goals_conceded_avg": 2.25,
+      "rating": 1124
+    },
+    "odds": {
+      "1": 1.25,
+      "X": 6.5,
+      "2": 11.0,
+      "1X": 1.09,
+      "X2": 35.38,
+      "12": 1.06,
+      "O1.5": 1.2,
+      "U1.5": 9.27,
+      "O2.5": 142.49,
+      "U2.5": 1.07,
+      "O4.5": 144.37,
+      "U4.5": 1.07,
+      "O3.5": 2.05,
+      "U3.5": 1.77
+    }
+  },
+  {
+    "match_id": "LIG-014",
+    "event_id": "401840950",
+    "espn_slug": "mex.1",
+    "league": "Liga MX",
+    "kickoff": "2026-04-21 21:00",
+    "home": {
+      "name": "Pumas UNAM",
+      "last5_points": 8,
+      "goals_scored_avg": 1.6,
+      "goals_conceded_avg": 1.3,
+      "rating": 1730
+    },
+    "away": {
+      "name": "FC Juarez",
+      "last5_points": 4,
+      "goals_scored_avg": 1.49,
+      "goals_conceded_avg": 1.99,
+      "rating": 1311
+    },
+    "odds": {
+      "1": 1.87,
+      "X": 3.8,
+      "2": 3.9,
+      "1X": 1.11,
+      "X2": 8.49,
+      "12": 1.15,
+      "O1.5": 1.27,
+      "U1.5": 6.38,
+      "O2.5": 1.67,
+      "U2.5": 2.15,
+      "O4.5": 11.1,
+      "U4.5": 1.17
+    }
+  },
+  {
+    "match_id": "LIG-015",
+    "event_id": "401840951",
+    "espn_slug": "mex.1",
+    "league": "Liga MX",
+    "kickoff": "2026-04-21 21:00",
+    "home": {
+      "name": "Quer\u00e9taro",
+      "last5_points": 4,
+      "goals_scored_avg": 1.52,
+      "goals_conceded_avg": 1.99,
+      "rating": 1278
+    },
+    "away": {
+      "name": "Cruz Azul",
+      "last5_points": 9,
+      "goals_scored_avg": 1.8,
+      "goals_conceded_avg": 1.2,
+      "rating": 1760
+    },
+    "odds": {
+      "1": 4.4,
+      "X": 3.95,
+      "2": 1.74,
+      "1X": 6.69,
+      "X2": 1.1,
+      "12": 1.21,
+      "O1.5": 1.23,
+      "U1.5": 7.62,
+      "O2.5": 1.69,
+      "U2.5": 2.1,
+      "O4.5": 6.49,
+      "U4.5": 1.27
+    }
+  },
+  {
+    "match_id": "LIG-016",
+    "event_id": "401840952",
+    "espn_slug": "mex.1",
+    "league": "Liga MX",
+    "kickoff": "2026-04-21 23:05",
+    "home": {
+      "name": "Monterrey",
+      "last5_points": 10,
+      "goals_scored_avg": 2.0,
+      "goals_conceded_avg": 1.1,
+      "rating": 1800
+    },
+    "away": {
+      "name": "Puebla",
+      "last5_points": 5,
+      "goals_scored_avg": 1.2,
+      "goals_conceded_avg": 1.5,
+      "rating": 1650
+    },
+    "odds": {
+      "1": 1.44,
+      "X": 4.7,
+      "2": 6.5,
+      "1X": 1.09,
+      "X2": 8.95,
+      "12": 1.16,
+      "O1.5": 1.25,
+      "U1.5": 6.95,
+      "O2.5": 1.56,
+      "U2.5": 2.35,
+      "O4.5": 6.12,
+      "U4.5": 1.28
+    }
+  },
+  {
+    "match_id": "LIG-017",
+    "event_id": "401840953",
+    "espn_slug": "mex.1",
+    "league": "Liga MX",
+    "kickoff": "2026-04-21 23:06",
+    "home": {
+      "name": "Le\u00f3n",
+      "last5_points": 5,
+      "goals_scored_avg": 1.66,
+      "goals_conceded_avg": 1.88,
+      "rating": 1349
+    },
+    "away": {
+      "name": "Am\u00e9rica",
+      "last5_points": 8,
+      "goals_scored_avg": 1.92,
+      "goals_conceded_avg": 1.61,
+      "rating": 1574
+    },
+    "odds": {
+      "1": 3.45,
+      "X": 3.6,
+      "2": 2.05,
+      "1X": 4.77,
+      "X2": 1.12,
+      "12": 1.27,
+      "O1.5": 1.2,
+      "U1.5": 9.34,
+      "O2.5": 1.77,
+      "U2.5": 2.0,
+      "O4.5": 9.66,
+      "U4.5": 1.19
     }
   }
 ]

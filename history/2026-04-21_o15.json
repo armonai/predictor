@@ -1,0 +1,165 @@
+{
+  "date": "2026-04-21",
+  "market": "o15",
+  "generated_at": "2026-04-21T05:56:25",
+  "total_odds": 1.771,
+  "avg_confidence": 82.3,
+  "legs": [
+    {
+      "fixture": "Le\u00f3n vs Am\u00e9rica",
+      "league": "Liga MX",
+      "kickoff": "2026-04-21 23:06",
+      "event_id": "401840953",
+      "espn_slug": "mex.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.2,
+      "consensus": 83.5,
+      "weakest": 79.4,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 79.4,
+          "reasoning": "Le\u00f3n concede 1.9/g, Am\u00e9rica concede 1.6/g (combined 1.75). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 88.7,
+          "reasoning": "Poisson xG 7.70+7.99=15.70. Simulation says 89% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 94.0,
+          "reasoning": "Combined scoring 3.6 gpg, form gap 3 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 83.3,
+          "reasoning": "Market price 1.20 -> implied 83% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 92.0,
+          "reasoning": "Rating gap 225, total scoring 3.6 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 83.5,
+          "reasoning": "5 specialists avg 87%, weakest 79%. Consensus 83% (weakest-agent veto)."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Real Madrid vs Alav\u00e9s",
+      "league": "La Liga",
+      "kickoff": "2026-04-21 15:30",
+      "event_id": "748471",
+      "espn_slug": "esp.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.2,
+      "consensus": 82.1,
+      "weakest": 77.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 77.1,
+          "reasoning": "Real Madrid concede 0.9/g, Alav\u00e9s concede 2.2/g (combined 1.57). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 88.6,
+          "reasoning": "Poisson xG 15.00+2.78=17.78. Simulation says 89% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 96.0,
+          "reasoning": "Combined scoring 3.6 gpg, form gap 10 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 83.3,
+          "reasoning": "Market price 1.20 -> implied 83% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 91.0,
+          "reasoning": "Rating gap 906, total scoring 3.6 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 82.1,
+          "reasoning": "5 specialists avg 87%, weakest 77%. Consensus 82% (weakest-agent veto)."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Quer\u00e9taro vs Cruz Azul",
+      "league": "Liga MX",
+      "kickoff": "2026-04-21 21:00",
+      "event_id": "401840951",
+      "espn_slug": "mex.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.23,
+      "consensus": 81.2,
+      "weakest": 77.3,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 77.3,
+          "reasoning": "Quer\u00e9taro concede 2.0/g, Cruz Azul concede 1.2/g (combined 1.59). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 86.1,
+          "reasoning": "Poisson xG 5.64+8.58=14.21. Simulation says 86% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 90.0,
+          "reasoning": "Combined scoring 3.3 gpg, form gap 5 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 81.3,
+          "reasoning": "Market price 1.23 -> implied 81% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 91.0,
+          "reasoning": "Rating gap 482, total scoring 3.3 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 81.2,
+          "reasoning": "5 specialists avg 85%, weakest 77%. Consensus 81% (weakest-agent veto)."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    }
+  ],
+  "slip_result": "pending",
+  "profit": 0.0,
+  "payout": 0.0
+}
