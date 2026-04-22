@@ -53,8 +53,11 @@
           "reasoning": "5 specialists avg 91%, weakest 86%. Consensus 89% (weakest-agent veto)."
         }
       ],
-      "result": "pending",
-      "score": "0-0"
+      "result": "lost",
+      "score": "5-1",
+      "final_home": 5,
+      "final_away": 1,
+      "total_goals": 6
     },
     {
       "fixture": "Norwich City vs Derby County",
@@ -104,8 +107,11 @@
           "reasoning": "5 specialists avg 91%, weakest 86%. Consensus 89% (weakest-agent veto)."
         }
       ],
-      "result": "pending",
-      "score": "0-0"
+      "result": "won",
+      "score": "2-1",
+      "final_home": 2,
+      "final_away": 1,
+      "total_goals": 3
     },
     {
       "fixture": "Oxford United vs Wrexham",
@@ -155,11 +161,14 @@
           "reasoning": "5 specialists avg 90%, weakest 87%. Consensus 88% (weakest-agent veto)."
         }
       ],
-      "result": "pending",
-      "score": "0-0"
+      "result": "won",
+      "score": "0-1",
+      "final_home": 0,
+      "final_away": 1,
+      "total_goals": 1
     }
   ],
-  "slip_result": "pending",
-  "profit": 0.0,
+  "slip_result": "lost",
+  "profit": -10.0,
   "payout": 0.0
 }

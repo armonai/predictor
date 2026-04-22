@@ -16,10 +16,19 @@ from typing import Iterable
 
 from predictor import Match, model_probabilities
 
-CONSENSUS_THRESHOLD = 0.82  # default / U4.5
-CONSENSUS_THRESHOLDS = {"U4.5": 0.82, "O1.5": 0.78}
+CONSENSUS_THRESHOLD = 0.85  # default / U4.5
+CONSENSUS_THRESHOLDS = {"U4.5": 0.85, "O1.5": 0.78}
 TARGET_ACCA = 1.5
 PREFERRED_LEGS = 3
+
+# Guardian caps — applied as a final veto after Oracle consensus.
+GUARDIAN_CAP = 0.75
+GUARDIAN_SOFT_CAP = 0.78
+RATING_GAP_BLOWOUT = 300         # >= this → blowout risk on U4.5
+STRONG_ATTACKER_GS = 2.5         # max(gs_avg) above this → blowout risk on U4.5
+LEAKY_DEFENCE_GC = 1.8           # max(gc_avg) above this → blowout risk on U4.5
+PANEL_DISAGREEMENT_STDEV = 6.0   # specialist % stdev above this → cap at soft
+SCORELESS_TEAM_GS = 1.0          # both teams below → O1.5 scoreless risk
 
 MARKET_LABELS = {
     "U4.5": "Under 4.5 Goals",
@@ -39,9 +48,20 @@ U45_HIGH_VARIANCE_CAP = 0.70
 
 
 def is_high_variance_pair(match) -> bool:
+    """Flag fixtures where the U4.5 market has elevated blowout risk.
+
+    Expanded beyond elite clubs to catch Championship / lower-league
+    mismatches where one-sided games regularly end 5-1 / 4-0.
+    """
     if match.home.name in HIGH_VARIANCE_CLUBS or match.away.name in HIGH_VARIANCE_CLUBS:
         return True
-    return (match.home.goals_scored_avg + match.away.goals_scored_avg) >= HIGH_VARIANCE_GS_SUM
+    if (match.home.goals_scored_avg + match.away.goals_scored_avg) >= HIGH_VARIANCE_GS_SUM:
+        return True
+    if abs(match.home.rating - match.away.rating) >= RATING_GAP_BLOWOUT:
+        return True
+    if max(match.home.goals_scored_avg, match.away.goals_scored_avg) >= STRONG_ATTACKER_GS:
+        return True
+    return False
 
 
 @dataclass
@@ -238,14 +258,18 @@ class TempoAgent(Agent):
             else:
                 prob = 0.74
         else:
-            if rating_gap > 400 and gs_total < 4.5:
-                prob = 0.92  # favourite eases off once ahead
-            elif rating_gap > 400:
-                prob = 0.85
-            elif gs_total < 3.5:
+            # U4.5: wide rating gaps correlate with blowouts (5+ goals), not
+            # with grinding 1-0 wins. Damp confidence when mismatch is large.
+            if rating_gap > 400:
+                prob = 0.78  # blowout risk — dominant team may not stop at 2
+            elif rating_gap > 250 and gs_total >= 3.0:
+                prob = 0.83  # moderate mismatch + some attacking output
+            elif gs_total < 3.0:
                 prob = 0.94
+            elif gs_total < 4.0:
+                prob = 0.90
             else:
-                prob = 0.88
+                prob = 0.85
         reasoning = f"Rating gap {rating_gap}, total scoring {gs_total:.1f} gpg."
         return self._verdict(match, prob, reasoning)
 
@@ -276,7 +300,75 @@ class OracleAgent(Agent):
         return self._verdict(match, prob, reasoning)
 
 
-def build_panel(market: str = "U4.5") -> tuple[list[Agent], OracleAgent]:
+class GuardianAgent(Agent):
+    """Final arbiter. Applies hard veto caps based on fixture-level risk
+    factors the specialist panel tends to miss:
+
+    - Wide rating gaps (>=300) → blowout risk on U4.5.
+    - A strong attacker (>=2.5 gs/g) or leaky defence (>=1.8 gc/g) → U4.5 risk.
+    - Panel disagreement (specialist stdev > 6%) → uncertainty tax.
+    - Both teams averaging <1.0 gs/g on an O1.5 pick → scoreless risk.
+
+    Guardian does not increase confidence — only caps. It runs after Oracle
+    and its output is the final probability used by the slip builder.
+    """
+
+    name = "Guardian"
+    specialty = "Risk veto & blowout defender"
+    emoji = "⚖️"
+
+    def __init__(self, panel: list[Agent], oracle: OracleAgent, market: str = "U4.5"):
+        super().__init__(market)
+        self.panel = panel
+        self.oracle = oracle
+
+    def analyze(self, match: Match) -> Verdict:
+        specialist_verdicts = [a.analyze(match) for a in self.panel]
+        oracle_verdict = self.oracle.analyze(match)
+        specialist_probs = [v.probability for v in specialist_verdicts if v.probability > 0]
+        if not specialist_probs:
+            return self._verdict(match, 0.0, "Panel produced no opinion; Guardian abstains.")
+
+        prob = oracle_verdict.probability
+        reasons: list[str] = []
+
+        rating_gap = abs(match.home.rating - match.away.rating)
+        max_gs = max(match.home.goals_scored_avg, match.away.goals_scored_avg)
+        max_gc = max(match.home.goals_conceded_avg, match.away.goals_conceded_avg)
+
+        if self.market == "U4.5":
+            if rating_gap >= RATING_GAP_BLOWOUT:
+                prob = min(prob, GUARDIAN_CAP)
+                reasons.append(f"rating gap {rating_gap} >= {RATING_GAP_BLOWOUT} (blowout risk)")
+            if max_gs >= STRONG_ATTACKER_GS:
+                prob = min(prob, GUARDIAN_CAP)
+                reasons.append(f"top attacker {max_gs:.2f} gs/g (pile-on risk)")
+            if max_gc >= LEAKY_DEFENCE_GC:
+                prob = min(prob, GUARDIAN_CAP)
+                reasons.append(f"leakiest defence {max_gc:.2f} gc/g")
+        elif self.market == "O1.5":
+            if (match.home.goals_scored_avg < SCORELESS_TEAM_GS
+                    and match.away.goals_scored_avg < SCORELESS_TEAM_GS):
+                prob = min(prob, GUARDIAN_CAP)
+                reasons.append("both sides < 1.0 gs/g (scoreless risk)")
+
+        # Panel disagreement tax — stdev of specialist confidences (in %).
+        n = len(specialist_probs)
+        mean = sum(specialist_probs) / n
+        variance = sum((p - mean) ** 2 for p in specialist_probs) / n
+        stdev_pct = (variance ** 0.5) * 100
+        if stdev_pct > PANEL_DISAGREEMENT_STDEV:
+            prob = min(prob, GUARDIAN_SOFT_CAP)
+            reasons.append(f"panel stdev {stdev_pct:.1f}% (disagreement)")
+
+        if reasons:
+            reasoning = f"Cap {prob:.0%}: " + "; ".join(reasons) + "."
+        else:
+            reasoning = f"No veto triggers. Consensus held at {prob:.0%}."
+        return self._verdict(match, prob, reasoning)
+
+
+def build_panel(market: str = "U4.5") -> tuple[list[Agent], OracleAgent, GuardianAgent]:
     specialists: list[Agent] = [
         DefenceAgent(market),
         GoalsAgent(market),
@@ -284,24 +376,30 @@ def build_panel(market: str = "U4.5") -> tuple[list[Agent], OracleAgent]:
         MarketAgent(market),
         TempoAgent(market),
     ]
-    return specialists, OracleAgent(specialists, market)
+    oracle = OracleAgent(specialists, market)
+    guardian = GuardianAgent(specialists, oracle, market)
+    return specialists, oracle, guardian
 
 
 def analyse_fixtures(matches: Iterable[Match], market: str = "U4.5") -> list[MatchAnalysis]:
-    specialists, oracle = build_panel(market)
+    specialists, oracle, guardian = build_panel(market)
     results: list[MatchAnalysis] = []
     for m in matches:
         odds_val = m.odds.get(market)
         mkt_label = market
         verdicts = [a.analyze(m) for a in specialists]
         consensus = oracle.analyze(m)
-        all_verdicts = verdicts + [consensus]
+        guard = guardian.analyze(m)
+        all_verdicts = verdicts + [consensus, guard]
         probs = [v.probability for v in verdicts if v.probability > 0]
-        consensus_prob = consensus.probability
+        # Guardian output replaces Oracle as the authoritative consensus_prob.
+        consensus_prob = guard.probability
         weakest_prob = min(probs) if probs else 0.0
         if market == "U4.5" and is_high_variance_pair(m):
             consensus_prob = min(consensus_prob, U45_HIGH_VARIANCE_CAP)
             weakest_prob = min(weakest_prob, U45_HIGH_VARIANCE_CAP)
+        # Weakest also cannot exceed Guardian — disagreement shouldn't pass filter.
+        weakest_prob = min(weakest_prob, consensus_prob)
         results.append(
             MatchAnalysis(
                 match=m,

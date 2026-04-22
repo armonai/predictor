@@ -1,9 +1,9 @@
 {
   "date": "2026-04-21",
   "market": "o15",
-  "generated_at": "2026-04-21T05:56:25",
-  "total_odds": 1.771,
-  "avg_confidence": 82.3,
+  "generated_at": "2026-04-21T17:13:47",
+  "total_odds": 1.875,
+  "avg_confidence": 82.0,
   "legs": [
     {
       "fixture": "Le\u00f3n vs Am\u00e9rica",
@@ -13,26 +13,26 @@
       "espn_slug": "mex.1",
       "market": "Over 1.5 Goals",
       "odds": 1.2,
-      "consensus": 83.5,
-      "weakest": 79.4,
+      "consensus": 83.6,
+      "weakest": 79.7,
       "verdicts": [
         {
           "agent": "Sentinel",
           "specialty": "Defensive solidity analyst",
-          "confidence": 79.4,
-          "reasoning": "Le\u00f3n concede 1.9/g, Am\u00e9rica concede 1.6/g (combined 1.75). Higher = more goals expected, safer for O1.5."
+          "confidence": 79.7,
+          "reasoning": "Le\u00f3n concede 1.9/g, Am\u00e9rica concede 1.7/g (combined 1.77). Higher = more goals expected, safer for O1.5."
         },
         {
           "agent": "Striker",
           "specialty": "Expected goals & totals specialist",
-          "confidence": 88.7,
-          "reasoning": "Poisson xG 7.70+7.99=15.70. Simulation says 89% of games end over 1.5."
+          "confidence": 88.4,
+          "reasoning": "Poisson xG 8.05+7.69=15.75. Simulation says 88% of games end over 1.5."
         },
         {
           "agent": "Trendsetter",
           "specialty": "Recent form & attacking output",
           "confidence": 94.0,
-          "reasoning": "Combined scoring 3.6 gpg, form gap 3 pts \u2014 mismatch risk adjusted."
+          "reasoning": "Combined scoring 3.5 gpg, form gap 3 pts \u2014 mismatch risk adjusted."
         },
         {
           "agent": "Oddsmith",
@@ -44,64 +44,19 @@
           "agent": "Pacer",
           "specialty": "Match tempo & game-state analyst",
           "confidence": 92.0,
-          "reasoning": "Rating gap 225, total scoring 3.6 gpg."
+          "reasoning": "Rating gap 172, total scoring 3.5 gpg."
         },
         {
           "agent": "Oracle",
           "specialty": "Cross-agent consensus",
-          "confidence": 83.5,
-          "reasoning": "5 specialists avg 87%, weakest 79%. Consensus 83% (weakest-agent veto)."
-        }
-      ],
-      "result": "pending",
-      "score": "0-0"
-    },
-    {
-      "fixture": "Real Madrid vs Alav\u00e9s",
-      "league": "La Liga",
-      "kickoff": "2026-04-21 15:30",
-      "event_id": "748471",
-      "espn_slug": "esp.1",
-      "market": "Over 1.5 Goals",
-      "odds": 1.2,
-      "consensus": 82.1,
-      "weakest": 77.0,
-      "verdicts": [
-        {
-          "agent": "Sentinel",
-          "specialty": "Defensive solidity analyst",
-          "confidence": 77.1,
-          "reasoning": "Real Madrid concede 0.9/g, Alav\u00e9s concede 2.2/g (combined 1.57). Higher = more goals expected, safer for O1.5."
+          "confidence": 83.6,
+          "reasoning": "5 specialists avg 87%, weakest 80%. Consensus 84% (weakest-agent veto)."
         },
         {
-          "agent": "Striker",
-          "specialty": "Expected goals & totals specialist",
-          "confidence": 88.6,
-          "reasoning": "Poisson xG 15.00+2.78=17.78. Simulation says 89% of games end over 1.5."
-        },
-        {
-          "agent": "Trendsetter",
-          "specialty": "Recent form & attacking output",
-          "confidence": 96.0,
-          "reasoning": "Combined scoring 3.6 gpg, form gap 10 pts \u2014 mismatch risk adjusted."
-        },
-        {
-          "agent": "Oddsmith",
-          "specialty": "Market consensus & edge detection",
-          "confidence": 83.3,
-          "reasoning": "Market price 1.20 -> implied 83% (raw, overround-inclusive)."
-        },
-        {
-          "agent": "Pacer",
-          "specialty": "Match tempo & game-state analyst",
-          "confidence": 91.0,
-          "reasoning": "Rating gap 906, total scoring 3.6 gpg."
-        },
-        {
-          "agent": "Oracle",
-          "specialty": "Cross-agent consensus",
-          "confidence": 82.1,
-          "reasoning": "5 specialists avg 87%, weakest 77%. Consensus 82% (weakest-agent veto)."
+          "agent": "Guardian",
+          "specialty": "Risk veto & blowout defender",
+          "confidence": 83.6,
+          "reasoning": "No veto triggers. Consensus held at 84%."
         }
       ],
       "result": "pending",
@@ -127,8 +82,8 @@
         {
           "agent": "Striker",
           "specialty": "Expected goals & totals specialist",
-          "confidence": 86.1,
-          "reasoning": "Poisson xG 5.64+8.58=14.21. Simulation says 86% of games end over 1.5."
+          "confidence": 86.2,
+          "reasoning": "Poisson xG 5.67+8.54=14.20. Simulation says 86% of games end over 1.5."
         },
         {
           "agent": "Trendsetter",
@@ -146,13 +101,76 @@
           "agent": "Pacer",
           "specialty": "Match tempo & game-state analyst",
           "confidence": 91.0,
-          "reasoning": "Rating gap 482, total scoring 3.3 gpg."
+          "reasoning": "Rating gap 477, total scoring 3.3 gpg."
         },
         {
           "agent": "Oracle",
           "specialty": "Cross-agent consensus",
           "confidence": 81.2,
           "reasoning": "5 specialists avg 85%, weakest 77%. Consensus 81% (weakest-agent veto)."
+        },
+        {
+          "agent": "Guardian",
+          "specialty": "Risk veto & blowout defender",
+          "confidence": 81.2,
+          "reasoning": "No veto triggers. Consensus held at 81%."
+        }
+      ],
+      "result": "pending",
+      "score": "0-0"
+    },
+    {
+      "fixture": "Pumas UNAM vs FC Juarez",
+      "league": "Liga MX",
+      "kickoff": "2026-04-21 21:00",
+      "event_id": "401840950",
+      "espn_slug": "mex.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.27,
+      "consensus": 81.1,
+      "weakest": 78.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity analyst",
+          "confidence": 78.0,
+          "reasoning": "Pumas UNAM concede 1.3/g, FC Juarez concede 2.0/g (combined 1.64). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Striker",
+          "specialty": "Expected goals & totals specialist",
+          "confidence": 83.5,
+          "reasoning": "Poisson xG 10.15+4.65=14.80. Simulation says 84% of games end over 1.5."
+        },
+        {
+          "agent": "Trendsetter",
+          "specialty": "Recent form & attacking output",
+          "confidence": 90.0,
+          "reasoning": "Combined scoring 3.1 gpg, form gap 4 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "Market consensus & edge detection",
+          "confidence": 78.7,
+          "reasoning": "Market price 1.27 -> implied 79% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Pacer",
+          "specialty": "Match tempo & game-state analyst",
+          "confidence": 91.0,
+          "reasoning": "Rating gap 412, total scoring 3.1 gpg."
+        },
+        {
+          "agent": "Oracle",
+          "specialty": "Cross-agent consensus",
+          "confidence": 81.1,
+          "reasoning": "5 specialists avg 84%, weakest 78%. Consensus 81% (weakest-agent veto)."
+        },
+        {
+          "agent": "Guardian",
+          "specialty": "Risk veto & blowout defender",
+          "confidence": 81.1,
+          "reasoning": "No veto triggers. Consensus held at 81%."
         }
       ],
       "result": "pending",

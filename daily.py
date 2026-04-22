@@ -158,7 +158,7 @@ def run() -> dict:
     fetcher.fetch_live_matches()
     matches = load_matches(SOURCE)
 
-    specialists, oracle = build_panel("U4.5")  # shared panel card (market-agnostic names)
+    specialists, oracle, guardian = build_panel("U4.5")  # shared panel card (market-agnostic names)
     generated_at = datetime.now().isoformat(timespec="seconds")
 
     raw_slips: dict[str, AgentSlip] = {}
@@ -192,7 +192,7 @@ def run() -> dict:
         "consensus_threshold": CONSENSUS_THRESHOLD,
         "panel": [
             {"name": a.name, "specialty": a.specialty, "emoji": a.emoji}
-            for a in specialists + [oracle]
+            for a in specialists + [oracle, guardian]
         ],
         "markets": markets,
     }
