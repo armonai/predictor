@@ -1,0 +1,191 @@
+"""WNBA daily generator — scout + agent panel + grader in one entry point.
+
+Mirrors nba_daily.py. The flow:
+
+  1. wnba_scout.scout()          — pull today's WNBA fixtures from ESPN
+  2. wnba_panel.analyse_games()  — multi-agent panel grades each game
+  3. write wnba_history/YYYY-MM-DD.json with the slate (all games + picks)
+  4. wnba_grader.grade_all()     — settle any pending picks from prior days
+  5. write wnba_latest.json      — consumed by the GUI
+
+The slate file holds *every* game (so the GUI can show the full slate),
+plus a `picks` list for those above WNBA_CONSENSUS_THRESHOLD.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+
+import wnba_grader
+import wnba_panel
+import wnba_scout
+from wnba_panel import (
+    WNBAAnalysis, WNBA_CONSENSUS_THRESHOLD, WNBA_MAX_PICKS_PER_DAY,
+    build_wnba_panel,
+)
+
+HERE = Path(__file__).parent
+SCOUT_OUT = HERE / "wnba_sample.json"
+LATEST = HERE / "wnba_latest.json"
+HISTORY = HERE / "wnba_history"
+
+
+def _verdict_payload(v) -> dict:
+    return {
+        "agent": v.agent,
+        "specialty": v.specialty,
+        "expected_total": v.expected_total,
+        "confidence": v.confidence,
+        "reasoning": v.reasoning,
+    }
+
+
+def _analysis_payload(a: WNBAAnalysis, *, with_verdicts: bool = True) -> dict:
+    payload = {
+        "fixture": a.game.headline(),
+        "kickoff": a.game.kickoff,
+        "event_id": a.game.event_id,
+        "match_id": a.game.match_id,
+        "home": a.game.home.name,
+        "away": a.game.away.name,
+        "book_line": a.book_line,
+        "model_total": a.expected_total,
+        "edge_pts": a.edge_pts,
+        "side": a.side,
+        "confidence": round(a.consensus_prob * 100, 1),
+        "raw_confidence": round(a.raw_prob * 100, 1),
+        "stats": {
+            "home": {
+                "ppg": a.game.home.ppg,
+                "opp_ppg": a.game.home.opp_ppg,
+                "pace": a.game.home.pace,
+            },
+            "away": {
+                "ppg": a.game.away.ppg,
+                "opp_ppg": a.game.away.opp_ppg,
+                "pace": a.game.away.pace,
+            },
+        },
+        "notes": a.notes,
+    }
+    if with_verdicts:
+        payload["verdicts"] = [_verdict_payload(v) for v in a.verdicts]
+    return payload
+
+
+def _pick_payload(a: WNBAAnalysis) -> dict:
+    """Pick shape mirrors the snapshot's contract for wnba_grader (which keys
+    on side/line/event_id/result)."""
+    return {
+        "fixture": a.game.headline(),
+        "kickoff": a.game.kickoff,
+        "event_id": a.game.event_id,
+        "side": a.side,
+        "line": a.book_line,
+        "model_total": a.expected_total,
+        "edge": a.edge_pts,
+        "confidence": round(a.consensus_prob * 100, 1),
+        "result": "pending",
+        "actual_total": None,
+    }
+
+
+def run() -> dict:
+    print("== WNBA daily: scouting fixtures ==")
+    wnba_scout.scout()
+
+    if not SCOUT_OUT.exists():
+        print("No wnba_sample.json — nothing to do.")
+        return {"slate": [], "picks": []}
+
+    rows = json.loads(SCOUT_OUT.read_text(encoding="utf-8"))
+    analyses = wnba_panel.analyse_games(rows)
+
+    picks_analyses = [a for a in analyses
+                      if a.book_line is not None
+                      and a.consensus_prob >= WNBA_CONSENSUS_THRESHOLD][:WNBA_MAX_PICKS_PER_DAY]
+
+    today = datetime.now().astimezone().date().isoformat()
+    generated_at = datetime.now().isoformat(timespec="seconds")
+
+    HISTORY.mkdir(exist_ok=True)
+    snap_path = HISTORY / f"{today}.json"
+    # Preserve any already-settled picks AND slate entries if grader ran earlier today.
+    prior_results: dict[str, dict] = {}
+    prior_slate_results: dict[str, dict] = {}
+    if snap_path.exists():
+        prior = json.loads(snap_path.read_text(encoding="utf-8"))
+        for p in prior.get("picks", []):
+            if p.get("result") in ("won", "lost", "push"):
+                prior_results[str(p.get("event_id", ""))] = p
+        for s in prior.get("slate", []):
+            if s.get("result") in ("won", "lost", "push"):
+                prior_slate_results[str(s.get("event_id", ""))] = s
+
+    pick_payloads = []
+    for a in picks_analyses:
+        payload = _pick_payload(a)
+        eid = str(a.game.event_id)
+        if eid in prior_results:
+            payload.update({
+                "result": prior_results[eid].get("result"),
+                "actual_total": prior_results[eid].get("actual_total"),
+            })
+        pick_payloads.append(payload)
+
+    slate_payloads = []
+    for a in analyses:
+        payload = _analysis_payload(a, with_verdicts=False)
+        eid = str(a.game.event_id)
+        if eid in prior_slate_results:
+            payload.update({
+                "result": prior_slate_results[eid].get("result"),
+                "actual_total": prior_slate_results[eid].get("actual_total"),
+            })
+        slate_payloads.append(payload)
+
+    snapshot = {
+        "date": today,
+        "mode": "live",
+        "consensus_threshold": WNBA_CONSENSUS_THRESHOLD,
+        "generated_at": generated_at,
+        "picks": pick_payloads,
+        "slate": slate_payloads,
+    }
+    snap_path.write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
+
+    specialists, oracle, guardian = build_wnba_panel()
+    panel_meta = [
+        {"name": a.name, "specialty": a.specialty, "emoji": a.emoji}
+        for a in specialists + [oracle, guardian]
+    ]
+
+    latest = {
+        "date": today,
+        "generated_at": generated_at,
+        "consensus_threshold": WNBA_CONSENSUS_THRESHOLD,
+        "panel": panel_meta,
+        "picks": pick_payloads,
+        "slate": [_analysis_payload(a) for a in analyses],
+    }
+    LATEST.write_text(json.dumps(latest, indent=2), encoding="utf-8")
+
+    print()
+    print(f"== WNBA daily summary ({today}) ==")
+    print(f"  Slate: {len(analyses)} games")
+    print(f"  Picks above {WNBA_CONSENSUS_THRESHOLD*100:.0f}% threshold: {len(pick_payloads)}")
+    for p in pick_payloads:
+        print(f"    {p['side']:5} {p['line']}  conf {p['confidence']:5.1f}%  "
+              f"model {p['model_total']:.1f}  edge {p['edge']:+}  {p['fixture']}")
+
+    print()
+    print("== WNBA grader: settling pending picks ==")
+    wnba_grader.grade_all()
+
+    return latest
+
+
+if __name__ == "__main__":
+    run()

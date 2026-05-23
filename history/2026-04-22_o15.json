@@ -1,0 +1,192 @@
+{
+  "date": "2026-04-22",
+  "market": "o15",
+  "generated_at": "2026-04-22T21:33:37",
+  "total_odds": 1.903,
+  "avg_confidence": 81.7,
+  "legs": [
+    {
+      "fixture": "Atl\u00e9tico de San Luis vs Santos",
+      "league": "Liga MX",
+      "kickoff": "2026-04-22 21:00",
+      "event_id": "401840955",
+      "espn_slug": "mex.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.18,
+      "consensus": 83.4,
+      "weakest": 78.9,
+      "verdicts": [
+        {
+          "agent": "Striker",
+          "specialty": "Offensive output",
+          "confidence": 78.9,
+          "reasoning": "Atl\u00e9tico de San Luis concede 1.4/g, Santos concede 2.0/g (combined 1.71). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Torrent",
+          "specialty": "Poisson over-tail",
+          "confidence": 89.8,
+          "reasoning": "Poisson xG 11.59+5.09=16.68. Simulation says 90% of games end over 1.5."
+        },
+        {
+          "agent": "Streak",
+          "specialty": "Scoring-form watcher",
+          "confidence": 94.0,
+          "reasoning": "Combined scoring 3.7 gpg, form gap 4 pts \u2014 mismatch boost applied."
+        },
+        {
+          "agent": "Tipster",
+          "specialty": "O1.5 market reader",
+          "confidence": 84.7,
+          "reasoning": "Market price 1.18 -> implied 85% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Ignition",
+          "specialty": "Pace & game-state",
+          "confidence": 92.0,
+          "reasoning": "Rating gap 304, total scoring 3.7 gpg."
+        },
+        {
+          "agent": "Over Oracle",
+          "specialty": "Over-panel consensus",
+          "confidence": 83.4,
+          "reasoning": "5 specialists avg 88%, weakest 79%. Consensus 83% (weakest-agent veto)."
+        },
+        {
+          "agent": "Over Guardian",
+          "specialty": "O1.5 veto arbiter",
+          "confidence": 83.4,
+          "reasoning": "No veto triggers. Consensus held at 83%."
+        }
+      ],
+      "result": "won",
+      "score": "2-0",
+      "final_home": 2,
+      "final_away": 0,
+      "total_goals": 2
+    },
+    {
+      "fixture": "Mazatl\u00e1n FC vs Toluca",
+      "league": "Liga MX",
+      "kickoff": "2026-04-22 21:00",
+      "event_id": "401840956",
+      "espn_slug": "mex.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.26,
+      "consensus": 81.5,
+      "weakest": 78.3,
+      "verdicts": [
+        {
+          "agent": "Striker",
+          "specialty": "Offensive output",
+          "confidence": 78.3,
+          "reasoning": "Mazatl\u00e1n FC concede 2.0/g, Toluca concede 1.3/g (combined 1.67). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Torrent",
+          "specialty": "Poisson over-tail",
+          "confidence": 84.4,
+          "reasoning": "Poisson xG 5.87+8.41=14.28. Simulation says 84% of games end over 1.5."
+        },
+        {
+          "agent": "Streak",
+          "specialty": "Scoring-form watcher",
+          "confidence": 90.0,
+          "reasoning": "Combined scoring 3.2 gpg, form gap 4 pts \u2014 mismatch boost applied."
+        },
+        {
+          "agent": "Tipster",
+          "specialty": "O1.5 market reader",
+          "confidence": 79.4,
+          "reasoning": "Market price 1.26 -> implied 79% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Ignition",
+          "specialty": "Pace & game-state",
+          "confidence": 91.0,
+          "reasoning": "Rating gap 474, total scoring 3.2 gpg."
+        },
+        {
+          "agent": "Over Oracle",
+          "specialty": "Over-panel consensus",
+          "confidence": 81.5,
+          "reasoning": "5 specialists avg 85%, weakest 78%. Consensus 81% (weakest-agent veto)."
+        },
+        {
+          "agent": "Over Guardian",
+          "specialty": "O1.5 veto arbiter",
+          "confidence": 81.5,
+          "reasoning": "No veto triggers. Consensus held at 81%."
+        }
+      ],
+      "result": "won",
+      "score": "4-3",
+      "final_home": 4,
+      "final_away": 3,
+      "total_goals": 7
+    },
+    {
+      "fixture": "Houston Dynamo FC vs San Diego FC",
+      "league": "MLS",
+      "kickoff": "2026-04-22 20:30",
+      "event_id": "761565",
+      "espn_slug": "usa.1",
+      "market": "Over 1.5 Goals",
+      "odds": 1.28,
+      "consensus": 80.4,
+      "weakest": 78.1,
+      "verdicts": [
+        {
+          "agent": "Striker",
+          "specialty": "Offensive output",
+          "confidence": 78.4,
+          "reasoning": "Houston Dynamo FC concede 1.4/g, San Diego FC concede 1.9/g (combined 1.67). Higher = more goals expected, safer for O1.5."
+        },
+        {
+          "agent": "Torrent",
+          "specialty": "Poisson over-tail",
+          "confidence": 82.7,
+          "reasoning": "Poisson xG 9.62+5.08=14.70. Simulation says 83% of games end over 1.5."
+        },
+        {
+          "agent": "Streak",
+          "specialty": "Scoring-form watcher",
+          "confidence": 90.0,
+          "reasoning": "Combined scoring 3.0 gpg, form gap 2 pts \u2014 mismatch boost applied."
+        },
+        {
+          "agent": "Tipster",
+          "specialty": "O1.5 market reader",
+          "confidence": 78.1,
+          "reasoning": "Market price 1.28 -> implied 78% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Ignition",
+          "specialty": "Pace & game-state",
+          "confidence": 84.0,
+          "reasoning": "Rating gap 364, total scoring 3.0 gpg."
+        },
+        {
+          "agent": "Over Oracle",
+          "specialty": "Over-panel consensus",
+          "confidence": 80.4,
+          "reasoning": "5 specialists avg 83%, weakest 78%. Consensus 80% (weakest-agent veto)."
+        },
+        {
+          "agent": "Over Guardian",
+          "specialty": "O1.5 veto arbiter",
+          "confidence": 80.4,
+          "reasoning": "No veto triggers. Consensus held at 80%."
+        }
+      ],
+      "result": "lost",
+      "score": "1-0",
+      "final_home": 1,
+      "final_away": 0,
+      "total_goals": 1
+    }
+  ],
+  "slip_result": "lost",
+  "profit": -10.0,
+  "payout": 0.0
+}

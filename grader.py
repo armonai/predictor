@@ -18,7 +18,7 @@ HERE = Path(__file__).parent
 HISTORY = HERE / "history"
 TIMEOUT = 15
 
-MARKETS = ("u45", "o15")
+MARKETS = ("u45", "o15", "1x")
 MARKET_LABELS = {"u45": "Under 4.5 Goals", "o15": "Over 1.5 Goals"}
 
 
@@ -75,9 +75,11 @@ def _fetch_event_score(slug: str, event_id: str) -> tuple[int, int, str] | None:
     return home_goals, away_goals, state
 
 
-def _leg_wins_totals(market: str, total: int) -> bool:
+def _leg_wins_totals(market: str, total: int, home_goals: int = 0, away_goals: int = 0) -> bool:
     if market == "o15":
         return total >= 2
+    if market == "1x":
+        return home_goals >= away_goals  # home win or draw
     return total <= 4  # u45
 
 
@@ -102,17 +104,19 @@ def _grade_leg(leg: dict, market: str) -> dict:
     leg["final_away"] = away_goals
     leg["total_goals"] = total
     leg["score"] = f"{home_goals}-{away_goals}"
-    leg["result"] = "won" if _leg_wins_totals(market, total) else "lost"
+    leg["result"] = "won" if _leg_wins_totals(market, total, home_goals, away_goals) else "lost"
     return leg
 
 
 def _market_from_path(path: Path) -> str:
-    """u45 / o15 / dc — falls back to u45 for legacy unsuffixed files."""
+    """u45 / o15 / 1x — falls back to u45 for legacy unsuffixed files."""
     stem = path.stem
     if stem.endswith("_o15"):
         return "o15"
     if stem.endswith("_u45"):
         return "u45"
+    if stem.endswith("_1x"):
+        return "1x"
     return "u45"  # legacy
 
 
@@ -214,13 +218,15 @@ def _summarise(paths: list[Path]) -> dict:
 
 
 def performance_summary() -> dict:
-    """Per-market performance. Keys: u45, o15, combined, calibration."""
+    """Per-market performance. Keys: u45, o15, 1x, combined, calibration."""
     u45 = _summarise(_market_snapshots("u45"))
     o15 = _summarise(_market_snapshots("o15"))
-    all_markets = [u45, o15]
+    onex = _summarise(_market_snapshots("1x"))
+    all_markets = [u45, o15, onex]
     return {
         "u45": u45,
         "o15": o15,
+        "1x": onex,
         "combined": {
             "total_profit": round(sum(m["total_profit"] for m in all_markets), 2),
             "won": sum(m["won"] for m in all_markets),

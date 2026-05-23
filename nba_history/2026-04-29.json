@@ -1,0 +1,38 @@
+{
+  "date": "2026-04-29",
+  "mode": "live",
+  "consensus_threshold": 0.65,
+  "generated_at": "2026-04-29T22:27:33",
+  "picks": [],
+  "slate": [
+    {
+      "fixture": "Houston Rockets @ Los Angeles Lakers",
+      "kickoff": "2026-04-29 22:00",
+      "event_id": "401869407",
+      "match_id": "NBA-001",
+      "home": "Los Angeles Lakers",
+      "away": "Houston Rockets",
+      "book_line": null,
+      "model_total": 224.1,
+      "edge_pts": null,
+      "side": "\u2014",
+      "confidence": 50.0,
+      "raw_confidence": 50.0,
+      "stats": {
+        "home": {
+          "ppg": 116.3,
+          "opp_ppg": 114.6,
+          "pace": 98.3
+        },
+        "away": {
+          "ppg": 115.2,
+          "opp_ppg": 110.0,
+          "pace": 96.1
+        }
+      },
+      "notes": [
+        "No book line \u2014 pick suppressed."
+      ]
+    }
+  ]
+}

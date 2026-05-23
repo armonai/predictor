@@ -512,6 +512,11 @@ def _extract_espn_odds(event: dict) -> dict[str, float]:
                 pass
         if out:
             break  # first provider wins (ESPN orders by priority)
+    # Derive Double Chance prices from moneyline (ESPN doesn't expose DC directly).
+    if "1" in out and "X" in out:
+        out["1X"] = round(1 / (1 / out["1"] + 1 / out["X"]), 2)
+    if "X" in out and "2" in out:
+        out["X2"] = round(1 / (1 / out["X"] + 1 / out["2"]), 2)
     return out
 
 
@@ -611,8 +616,13 @@ def scout() -> list[dict]:
                 home, away, kickoff, status, ko_local = parsed
                 if status == "post":
                     continue
-                if ko_local.date() != target_date:
-                    continue  # defensive: ESPN sometimes returns the whole matchday
+                # ESPN's `dates` param is anchored to ET game-date, so a fixture
+                # tipping off after midnight UTC still belongs to today's slate.
+                # Accept events whose local kickoff date is target_date OR
+                # target_date+1 to absorb the UTC wraparound (affects MLS,
+                # late Brasileirao/Liga MX games most).
+                if ko_local.date() not in (target_date, target_date + timedelta(days=1)):
+                    continue
                 if home not in TEAM_STATS:
                     unknown.add(home)
                 if away not in TEAM_STATS:

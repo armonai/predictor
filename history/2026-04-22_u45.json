@@ -1,0 +1,132 @@
+{
+  "date": "2026-04-22",
+  "market": "u45",
+  "generated_at": "2026-04-22T21:33:37",
+  "total_odds": 1.538,
+  "avg_confidence": 84.4,
+  "legs": [
+    {
+      "fixture": "Red Bull New York vs D.C. United",
+      "league": "MLS",
+      "kickoff": "2026-04-22 19:30",
+      "event_id": "761561",
+      "espn_slug": "usa.1",
+      "market": "Under 4.5 Goals",
+      "odds": 1.23,
+      "consensus": 84.8,
+      "weakest": 81.3,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity",
+          "confidence": 91.6,
+          "reasoning": "Red Bull New York concede 1.5/g, D.C. United concede 1.5/g (combined 1.48). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Limiter",
+          "specialty": "Poisson under-tail",
+          "confidence": 86.3,
+          "reasoning": "Poisson xG 9.08+5.44=14.53. Simulation says 86% of games end under 4.5."
+        },
+        {
+          "agent": "Anchor",
+          "specialty": "Grinding-form watcher",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.5 gpg, form gap 3 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "U4.5 market reader",
+          "confidence": 81.3,
+          "reasoning": "Market price 1.23 -> implied 81% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Ceiling",
+          "specialty": "Blowout / pile-on watcher",
+          "confidence": 90.0,
+          "reasoning": "Rating gap 64, total scoring 3.5 gpg."
+        },
+        {
+          "agent": "Under Oracle",
+          "specialty": "Under-panel consensus",
+          "confidence": 84.8,
+          "reasoning": "5 specialists avg 88%, weakest 81%. Consensus 85% (weakest-agent veto)."
+        },
+        {
+          "agent": "Under Guardian",
+          "specialty": "U4.5 veto & blowout defender",
+          "confidence": 84.8,
+          "reasoning": "No veto triggers. Consensus held at 85%."
+        }
+      ],
+      "result": "lost",
+      "score": "4-4",
+      "final_home": 4,
+      "final_away": 4,
+      "total_goals": 8
+    },
+    {
+      "fixture": "LAFC vs Colorado Rapids",
+      "league": "MLS",
+      "kickoff": "2026-04-22 22:30",
+      "event_id": "761569",
+      "espn_slug": "usa.1",
+      "market": "Under 4.5 Goals",
+      "odds": 1.25,
+      "consensus": 84.0,
+      "weakest": 80.0,
+      "verdicts": [
+        {
+          "agent": "Sentinel",
+          "specialty": "Defensive solidity",
+          "confidence": 92.9,
+          "reasoning": "LAFC concede 1.1/g, Colorado Rapids concede 1.5/g (combined 1.30). Lower = safer for U4.5."
+        },
+        {
+          "agent": "Limiter",
+          "specialty": "Poisson under-tail",
+          "confidence": 85.0,
+          "reasoning": "Poisson xG 9.35+4.26=13.61. Simulation says 85% of games end under 4.5."
+        },
+        {
+          "agent": "Anchor",
+          "specialty": "Grinding-form watcher",
+          "confidence": 92.0,
+          "reasoning": "Combined scoring 3.4 gpg, form gap 5 pts \u2014 mismatch risk adjusted."
+        },
+        {
+          "agent": "Oddsmith",
+          "specialty": "U4.5 market reader",
+          "confidence": 80.0,
+          "reasoning": "Market price 1.25 -> implied 80% (raw, overround-inclusive)."
+        },
+        {
+          "agent": "Ceiling",
+          "specialty": "Blowout / pile-on watcher",
+          "confidence": 90.0,
+          "reasoning": "Rating gap 140, total scoring 3.4 gpg."
+        },
+        {
+          "agent": "Under Oracle",
+          "specialty": "Under-panel consensus",
+          "confidence": 84.0,
+          "reasoning": "5 specialists avg 88%, weakest 80%. Consensus 84% (weakest-agent veto)."
+        },
+        {
+          "agent": "Under Guardian",
+          "specialty": "U4.5 veto & blowout defender",
+          "confidence": 84.0,
+          "reasoning": "No veto triggers. Consensus held at 84%."
+        }
+      ],
+      "result": "won",
+      "score": "0-0",
+      "final_home": 0,
+      "final_away": 0,
+      "total_goals": 0
+    }
+  ],
+  "slip_result": "lost",
+  "profit": -10.0,
+  "payout": 0.0
+}

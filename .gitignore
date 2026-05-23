@@ -1,4 +1,20 @@
 __pycache__/
 *.pyc
-latest.json
+*.pyo
+
+# Auth / secrets — never commit
 config.json
+*.env
+
+# Daily-regenerated caches (rewritten by timers / page-loads).
+# history/ directories ARE tracked — those are graded results.
+latest.json
+nba_latest.json
+wnba_latest.json
+sample_matches.json
+nba_sample.json
+wnba_sample.json
+
+# Backups produced by deploys (kept on EC2 / locally for rollback)
+*.bak
+*.bak.*
